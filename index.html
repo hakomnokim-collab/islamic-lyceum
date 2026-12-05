@@ -8,231 +8,233 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:linear-gradient(160deg,#eaf5ff,#fff,#d9edff);
+ color:#15395e;min-height:100vh;overflow-x:hidden
 }
-
-body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(160deg, #eaf5ff, #ffffff, #d9edff);
-    color: #15395e;
-    min-height: 100vh;
-    overflow-x: hidden;
+.snow{
+ position:fixed;top:-15px;color:white;
+ text-shadow:0 0 5px #80bce9;pointer-events:none;
+ z-index:10;animation:snowfall linear infinite
 }
-
-.snow {
-    position: fixed;
-    top: -15px;
-    color: white;
-    text-shadow: 0 0 5px #80bce9;
-    pointer-events: none;
-    z-index: 10;
-    animation: snowfall linear infinite;
+@keyframes snowfall{to{transform:translateY(110vh) translateX(35px)}}
+.container{max-width:500px;margin:auto;padding:18px 15px 35px;position:relative}
+.header{
+ background:linear-gradient(135deg,#102e50,#24618c);
+ color:white;padding:27px 22px;border-radius:24px;
+ box-shadow:0 8px 25px #193e6025;margin-bottom:25px;
+ position:relative;overflow:hidden
 }
-
-@keyframes snowfall {
-    to {
-        transform: translateY(110vh) translateX(35px);
-    }
+.header::after{
+ content:"❄";position:absolute;right:20px;top:12px;
+ font-size:75px;color:#ffffff25
 }
-
-.container {
-    max-width: 500px;
-    margin: auto;
-    padding: 18px 15px 35px;
-    position: relative;
+.logo{font-size:37px;margin-bottom:12px}
+.header h1{font-size:23px;letter-spacing:1px}
+.header p{margin-top:8px;font-size:12px;color:#d8edff;letter-spacing:2px}
+.welcome{font-size:21px;margin-bottom:7px}
+.subtitle{color:#718ba5;font-size:13px;margin-bottom:22px}
+.section-title{font-size:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{
+ background:#ffffffdc;border:1px solid #d6eaff;border-radius:20px;
+ padding:21px 12px;min-height:140px;text-align:left;
+ cursor:pointer;box-shadow:0 5px 15px #204d7010;transition:.2s
 }
-
-.header {
-    background: linear-gradient(135deg, #102e50, #24618c);
-    color: white;
-    padding: 27px 22px;
-    border-radius: 24px;
-    box-shadow: 0 8px 25px #193e6025;
-    margin-bottom: 25px;
-    position: relative;
-    overflow: hidden;
+.card:active{transform:scale(.96)}
+.icon{font-size:32px;display:block;margin-bottom:13px}
+.card h3{font-size:14px;color:#183e65;margin-bottom:7px}
+.card p{font-size:11px;color:#8298ad;line-height:1.4}
+.footer{text-align:center;margin-top:27px;color:#8aa7c0;font-size:11px}
+.page{display:none}
+.page.active{display:block}
+.back{
+ border:0;background:#dceeff;color:#174b78;
+ padding:11px 16px;border-radius:12px;font-weight:bold;
+ margin-bottom:18px;cursor:pointer
 }
-
-.header::after {
-    content: "❄";
-    position: absolute;
-    right: 20px;
-    top: 12px;
-    font-size: 75px;
-    color: #ffffff25;
+.choice{
+ width:100%;padding:17px;margin-bottom:12px;
+ border:1px solid #d6eaff;border-radius:15px;
+ background:white;color:#183e65;text-align:left;
+ font-size:15px;font-weight:bold;cursor:pointer
 }
-
-.logo {
-    font-size: 37px;
-    margin-bottom: 12px;
+.day{
+ background:#fff;border:1px solid #d6eaff;
+ border-radius:16px;padding:15px;margin-bottom:13px;
+ box-shadow:0 4px 12px #204d7010
 }
-
-.header h1 {
-    font-size: 23px;
-    letter-spacing: 1px;
+.day h3{font-size:16px;margin-bottom:10px;color:#174b78}
+.lesson{
+ padding:10px 11px;margin-top:7px;border-radius:10px;
+ background:#edf6ff;font-size:13px;line-height:1.4
 }
-
-.header p {
-    margin-top: 8px;
-    font-size: 12px;
-    color: #d8edff;
-    letter-spacing: 2px;
+.lesson.general{border-left:4px solid #3285c5}
+.lesson.group{border-left:4px solid #8caac5}
+.tag{font-size:10px;color:#6685a2;display:block;margin-top:4px}
+.notice{
+ background:#e6f3ff;padding:13px;border-radius:12px;
+ font-size:12px;color:#52799b;margin-bottom:15px
 }
-
-.welcome {
-    font-size: 21px;
-    margin-bottom: 7px;
-}
-
-.subtitle {
-    color: #718ba5;
-    font-size: 13px;
-    margin-bottom: 22px;
-}
-
-.section-title {
-    font-size: 16px;
-    margin-bottom: 14px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 13px;
-}
-
-.card {
-    background: #ffffffdc;
-    border: 1px solid #d6eaff;
-    border-radius: 20px;
-    padding: 21px 12px;
-    min-height: 140px;
-    text-align: left;
-    cursor: pointer;
-    box-shadow: 0 5px 15px #204d7010;
-    transition: .2s;
-}
-
-.card:active {
-    transform: scale(.96);
-}
-
-.icon {
-    font-size: 32px;
-    display: block;
-    margin-bottom: 13px;
-}
-
-.card h3 {
-    font-size: 14px;
-    color: #183e65;
-    margin-bottom: 7px;
-}
-
-.card p {
-    font-size: 11px;
-    color: #8298ad;
-    line-height: 1.4;
-}
-
-.footer {
-    text-align: center;
-    margin-top: 27px;
-    color: #8aa7c0;
-    font-size: 11px;
-}
-
 </style>
 </head>
-
 <body>
 
 <div class="container">
 
 <header class="header">
-    <div class="logo">🕌</div>
-    <h1>ISLAMIC LYCEUM</h1>
-    <p>OFFICIAL STUDENT PORTAL</p>
+ <div class="logo">🕌</div>
+ <h1>ISLAMIC LYCEUM</h1>
+ <p>OFFICIAL STUDENT PORTAL</p>
 </header>
 
-<h2 class="welcome">Assalomu alaykum! 👋</h2>
-<p class="subtitle">
-    Litsey portaliga xush kelibsiz.
-    Kerakli bo‘limni tanlang.
-</p>
+<main id="home" class="page active">
+ <h2 class="welcome">Assalomu alaykum! 👋</h2>
+ <p class="subtitle">Litsey portaliga xush kelibsiz. Kerakli bo‘limni tanlang.</p>
+ <h3 class="section-title">Asosiy bo‘limlar</h3>
 
-<h3 class="section-title">Asosiy bo‘limlar</h3>
+ <div class="grid">
+  <button class="card" onclick="showPage('courses')">
+   <span class="icon">📚</span><h3>Dars jadvali</h3>
+   <p>Guruhlar va haftalik darslar</p>
+  </button>
+  <button class="card" onclick="alertMessage('Direktor qabuli')">
+   <span class="icon">📅</span><h3>Direktor qabuli</h3>
+   <p>Qabul uchun sana tanlash</p>
+  </button>
+  <button class="card" onclick="alertMessage('Litsey haqida')">
+   <span class="icon">🏛️</span><h3>Litsey haqida</h3>
+   <p>Biz haqimizda ma'lumot</p>
+  </button>
+  <button class="card" onclick="alertMessage('Yangiliklar')">
+   <span class="icon">📢</span><h3>Yangiliklar</h3>
+   <p>Litsey yangiliklari</p>
+  </button>
+  <button class="card" onclick="alertMessage('Murojaat')">
+   <span class="icon">✉️</span><h3>Murojaat</h3>
+   <p>Bizga xabar yuboring</p>
+  </button>
+ </div>
+</main>
 
-<div class="grid">
+<section id="courses" class="page">
+ <button class="back" onclick="showPage('home')">← Bosh sahifa</button>
+ <h2 class="welcome">📚 Dars jadvali</h2>
+ <p class="subtitle">Kursni tanlang</p>
+ <button class="choice" onclick="showPage('groups')">2-kurs →</button>
+</section>
 
-<button class="card" onclick="openPage('Dars jadvali')">
-    <span class="icon">📚</span>
-    <h3>Dars jadvali</h3>
-    <p>Guruhlar va haftalik darslar</p>
-</button>
+<section id="groups" class="page">
+ <button class="back" onclick="showPage('courses')">← Orqaga</button>
+ <h2 class="welcome">2-kurs — 25-4</h2>
+ <p class="subtitle">Guruhni tanlang</p>
+ <button class="choice" onclick="showSchedule(1)">1-guruh</button>
+ <button class="choice" onclick="showSchedule(2)">2-guruh</button>
+</section>
 
-<button class="card" onclick="openPage('Direktor qabuli')">
-    <span class="icon">📅</span>
-    <h3>Direktor qabuli</h3>
-    <p>Qabul uchun sana tanlash</p>
-</button>
+<section id="schedule" class="page">
+ <button class="back" onclick="showPage('groups')">← Guruhlarni tanlash</button>
+ <h2 class="welcome" id="scheduleTitle">25-4</h2>
+ <p class="subtitle">Haftalik dars jadvali</p>
+ <div class="notice">🔵 Umumiy darslar ikkala guruh uchun bir xil vaqtda o‘tiladi.</div>
+ <div id="scheduleContent"></div>
+</section>
 
-<button class="card" onclick="openPage('Litsey haqida')">
-    <span class="icon">🏛️</span>
-    <h3>Litsey haqida</h3>
-    <p>Biz haqimizda ma'lumot</p>
-</button>
-
-<button class="card" onclick="openPage('Yangiliklar')">
-    <span class="icon">📢</span>
-    <h3>Yangiliklar</h3>
-    <p>Litsey yangiliklari</p>
-</button>
-
-<button class="card" onclick="openPage('Murojaat')">
-    <span class="icon">✉️</span>
-    <h3>Murojaat</h3>
-    <p>Bizga xabar yuboring</p>
-</button>
-
-</div>
-
-<footer class="footer">
-    ❄ Islamic Lyceum © 2026 ❄
-</footer>
-
+<footer class="footer">❄ Islamic Lyceum © 2026 ❄</footer>
 </div>
 
 <script>
-const tg = window.Telegram.WebApp;
+const tg=window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
-function openPage(name) {
-    tg.showAlert(name + " bo‘limi tez orada ishga tushadi!");
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function alertMessage(name){
+ if(tg.showAlert) tg.showAlert(name+' bo‘limi tez orada ishga tushadi!');
+ else alert(name+' bo‘limi tez orada ishga tushadi!');
+}
+
+const common={
+ "Dushanba":["Kasbiy fan","Kelajak soati","Adabiyot"],
+ "Seshanba":["Ona tili","Algebra"],
+ "Chorshanba":["CHQBT","Ingliz tili (unifikatsiya)","Geometriya"],
+ "Payshanba":[],
+ "Juma":[]
+};
+
+const groupLessons={
+ 1:{
+  "Dushanba":["O‘zbekiston tarixi"],
+  "Seshanba":["Ingliz tili","O‘zbekiston tarixi"],
+  "Chorshanba":[],
+  "Payshanba":["Informatika","Jahon tarixi","Arab tili","O‘zbekiston tarixi"],
+  "Juma":["Rus tili","Ingliz tili","Jahon tarixi","Ingliz tili"]
+ },
+ 2:{
+  "Dushanba":["O‘zbekiston tarixi"],
+  "Seshanba":["O‘zbekiston tarixi","Rus tili"],
+  "Chorshanba":[],
+  "Payshanba":["Ingliz tili","Ingliz tili","Jahon tarixi","Jahon tarixi"],
+  "Juma":["Arab tili","Jahon tarixi","Informatika","Ingliz tili"]
+ }
+};
+
+const days=["Dushanba","Seshanba","Chorshanba","Payshanba","Juma"];
+
+function showSchedule(group){
+ document.getElementById('scheduleTitle').textContent='25-4 — '+group+'-guruh';
+ const content=document.getElementById('scheduleContent');
+ content.innerHTML='';
+
+ days.forEach(day=>{
+  const box=document.createElement('div');
+  box.className='day';
+  const heading=document.createElement('h3');
+  heading.textContent=day;
+  box.appendChild(heading);
+
+  const lessons=[
+   ...common[day].map(name=>({name,type:'Umumiy dars'})),
+   ...groupLessons[group][day].map(name=>({name,type:group+'-guruh'}))
+  ];
+
+  lessons.forEach(lesson=>{
+   const item=document.createElement('div');
+   item.className='lesson '+(lesson.type==='Umumiy dars'?'general':'group');
+   item.textContent=lesson.name;
+   const tag=document.createElement('span');
+   tag.className='tag';
+   tag.textContent=lesson.type;
+   item.appendChild(tag);
+   box.appendChild(item);
+  });
+
+  content.appendChild(box);
+ });
+
+ showPage('schedule');
 }
 
 // Doimiy qor animatsiyasi
-function createSnow() {
-    const snow = document.createElement("div");
-    snow.className = "snow";
-    snow.textContent = "❄";
-
-    snow.style.left = Math.random() * 100 + "vw";
-    snow.style.fontSize = (10 + Math.random() * 13) + "px";
-    snow.style.opacity = 0.4 + Math.random() * 0.6;
-    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
-
-    document.body.appendChild(snow);
-
-    setTimeout(() => snow.remove(), 14000);
+function createSnow(){
+ const snow=document.createElement('div');
+ snow.className='snow';
+ snow.textContent='❄';
+ snow.style.left=Math.random()*100+'vw';
+ snow.style.fontSize=(10+Math.random()*13)+'px';
+ snow.style.opacity=0.4+Math.random()*0.6;
+ snow.style.animationDuration=(5+Math.random()*8)+'s';
+ document.body.appendChild(snow);
+ setTimeout(()=>snow.remove(),14000);
 }
-
-setInterval(createSnow, 250);
+setInterval(createSnow,250);
 </script>
-
 </body>
 </html>
