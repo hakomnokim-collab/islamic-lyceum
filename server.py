@@ -1,0 +1,103 @@
+import os
+import hmac
+import hashlib
+import json
+import time
+from urllib.parse import parse_qsl
+
+import telebot
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+TOKEN = os.getenv("BOT_TOKEN")
+GROUP_ID = -1006028431995
+
+if not TOKEN:
+    raise RuntimeError("BOT_TOKEN sozlanmagan")
+
+bot = telebot.TeleBot(TOKEN)
+
+def check_telegram_data(init_data):
+    try:
+        data = dict(parse_qsl(init_data))
+        received_hash = data.pop("hash")
+
+        check_string = "\n".join(
+            f"{key}={value}"
+            for key, value in sorted(data.items())
+        )
+
+        secret_key = hmac.new(
+            b"WebAppData",
+            TOKEN.encode(),
+            hashlib.sha256
+        ).digest()
+
+        calculated_hash = hmac.new(
+            secret_key,
+            check_string.encode(),
+            hashlib.sha256
+        ).hexdigest()
+
+        if not hmac.compare_digest(calculated_hash, received_hash):
+            return None
+
+        auth_date = int(data["auth_date"])
+
+        if time.time() - auth_date > 86400:
+            return None
+
+        return json.loads(data["user"])
+
+    except Exception:
+        return None
+
+
+@app.route("/")
+def home():
+    return "Islamic Lyceum server ishlayapti!"
+
+
+@app.route("/api/appointment", methods=["POST", "OPTIONS"])
+def appointment():
+    if request.method == "OPTIONS":
+        return "", 204
+
+    data = request.get_json(silent=True) or {}
+
+    user = check_telegram_data(data.get("initData", ""))
+
+    if not user:
+        return jsonify({"error": "Telegram tekshiruvi amalga oshmadi"}), 403
+
+    name = str(data.get("name", "")).strip()
+    course = str(data.get("course", "")).strip()
+    date = str(data.get("date", "")).strip()
+    reason = str(data.get("reason", "")).strip()
+
+    if not all([name, course, date, reason]):
+        return jsonify({"error": "Barcha maydonlarni to‘ldiring"}), 400
+
+    if any(len(x) > 1000 for x in [name, course, date, reason]):
+        return jsonify({"error": "Ma'lumot juda uzun"}), 400
+
+    message = (
+        "📩 YANGI DIREKTOR QABULI ARIZASI\n\n"
+        f"👤 Ism-familiya: {name}\n"
+        f"🎓 Kurs/guruh: {course}\n"
+        f"📅 Sana: {date}\n"
+        f"📝 Sabab: {reason}\n"
+        f"🆔 Telegram ID: {user['id']}"
+    )
+
+    try:
+        bot.send_message(GROUP_ID, message)
+        return jsonify({"success": True, "message": "Ariza yuborildi!"})
+
+    except Exception:
+        return jsonify({"error": "Arizani yuborishda xatolik"}), 500
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5000, debug=False)
