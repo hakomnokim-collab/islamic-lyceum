@@ -1,2 +1,4 @@
 flask
 pyTelegramBotAPI
+flask-cors
+gunicorn
