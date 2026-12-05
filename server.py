@@ -7,8 +7,15 @@ from urllib.parse import parse_qsl
 
 import telebot
 from flask import Flask, request, jsonify
+from flask_cors import CORS
 
 app = Flask(__name__)
+
+CORS(app, resources={
+    r"/api/*": {
+        "origins": "https://hakomnokim-collab.github.io"
+    }
+})
 
 TOKEN = os.getenv("BOT_TOKEN")
 GROUP_ID = -1006028431995
