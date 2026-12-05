@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Islamic Lyceum</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #26354b;
+    padding: 14px;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+}
+
+.hero {
+    background: linear-gradient(135deg, #183b60, #327a91);
+    color: white;
+    border-radius: 22px;
+    padding: 28px 20px;
+    min-height: 185px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.logo { font-size: 42px; }
+
+.hero h1 {
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.hero p {
+    font-size: 13px;
+    color: #d8e9f1;
+}
+
+.welcome {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    color: #778496;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.card {
+    border-radius: 19px;
+    padding: 20px 10px;
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    border: none;
+    cursor: pointer;
+    color: #26354b;
+}
+
+.card:active {
+    transform: scale(.96);
+}
+
+.icon { font-size: 34px; }
+
+.card h3 { font-size: 14px; }
+
+.card p {
+    font-size: 11px;
+    color: #667386;
+    text-align: center;
+}
+
+.green { background: #dff4e9; }
+.blue { background: #e2edff; }
+.purple { background: #eee5ff; }
+.orange { background: #fff0d8; }
+.pink { background: #ffe5ee; }
+.cyan { background: #def5f6; }
+
+.bottom {
+    margin-top: 22px;
+    background: white;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 5px;
+}
+
+.bottom button {
+    border: none;
+    background: none;
+    font-size: 12px;
+    color: #68778b;
+    cursor: pointer;
+}
+
+.bottom span {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+footer {
+    text-align: center;
+    font-size: 11px;
+    color: #8994a3;
+    margin-top: 18px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="hero">
+    <div class="logo">🕌</div>
+    <h1>ISLAMIC LYCEUM</h1>
+    <p>OFFICIAL STUDENT PORTAL</p>
+</header>
+
+<h2 class="welcome">Assalomu alaykum! 👋</h2>
+<p class="subtitle">
+    Litsey portaliga xush kelibsiz!
+    Kerakli bo‘limni tanlang.
+</p>
+
+<main class="grid">
+
+<button class="card green" onclick="openPage('Dars jadvali')">
+    <span class="icon">📚</span>
+    <h3>Dars jadvali</h3>
+    <p>Guruhlar va haftalik darslar</p>
+</button>
+
+<button class="card blue" onclick="openPage('Direktor qabuli')">
+    <span class="icon">📅</span>
+    <h3>Direktor qabuli</h3>
+    <p>Uchrashuv vaqtini band qilish</p>
+</button>
+
+<button class="card purple" onclick="openPage('O‘qituvchilar')">
+    <span class="icon">👨‍🏫</span>
+    <h3>O‘qituvchilar</h3>
+    <p>Ustozlar haqida ma'lumot</p>
+</button>
+
+<button class="card orange" onclick="openPage('Litsey haqida')">
+    <span class="icon">🏛️</span>
+    <h3>Litsey haqida</h3>
+    <p>Biz haqimizda</p>
+</button>
+
+<button class="card pink" onclick="openPage('Hujjatlar')">
+    <span class="icon">📄</span>
+    <h3>Hujjatlar</h3>
+    <p>Nizom va qoidalar</p>
+</button>
+
+<button class="card cyan" onclick="openPage('Yangiliklar')">
+    <span class="icon">📢</span>
+    <h3>Yangiliklar</h3>
+    <p>So‘nggi xabarlar</p>
+</button>
+
+</main>
+
+<nav class="bottom">
+    <button onclick="location.reload()">
+        <span>⌂</span>Bosh sahifa
+    </button>
+    <button onclick="openPage('Dars jadvali')">
+        <span>▤</span>Jadval
+    </button>
+    <button onclick="openPage('Profil')">
+        <span>♙</span>Profil
+    </button>
+</nav>
+
+<footer>Islamic Lyceum © 2026</footer>
+
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+function openPage(name) {
+    tg.showAlert(name + " bo‘limi tez orada ishga tushadi!");
+}
+</script>
+
+</body>
+</html>
