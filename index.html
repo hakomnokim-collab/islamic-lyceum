@@ -16,50 +16,86 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #eef2f7;
-    color: #26354b;
-    padding: 14px;
+    background: linear-gradient(160deg, #eaf5ff, #ffffff, #d9edff);
+    color: #15395e;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.snow {
+    position: fixed;
+    top: -15px;
+    color: white;
+    text-shadow: 0 0 5px #80bce9;
+    pointer-events: none;
+    z-index: 10;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) translateX(35px);
+    }
 }
 
 .container {
     max-width: 500px;
     margin: auto;
+    padding: 18px 15px 35px;
+    position: relative;
 }
 
-.hero {
-    background: linear-gradient(135deg, #183b60, #327a91);
+.header {
+    background: linear-gradient(135deg, #102e50, #24618c);
     color: white;
-    border-radius: 22px;
-    padding: 28px 20px;
-    min-height: 185px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 22px;
+    padding: 27px 22px;
+    border-radius: 24px;
+    box-shadow: 0 8px 25px #193e6025;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
 }
 
-.logo { font-size: 42px; }
+.header::after {
+    content: "❄";
+    position: absolute;
+    right: 20px;
+    top: 12px;
+    font-size: 75px;
+    color: #ffffff25;
+}
 
-.hero h1 {
+.logo {
+    font-size: 37px;
+    margin-bottom: 12px;
+}
+
+.header h1 {
     font-size: 23px;
     letter-spacing: 1px;
 }
 
-.hero p {
-    font-size: 13px;
-    color: #d8e9f1;
+.header p {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #d8edff;
+    letter-spacing: 2px;
 }
 
 .welcome {
-    font-size: 20px;
+    font-size: 21px;
     margin-bottom: 7px;
 }
 
 .subtitle {
-    color: #778496;
+    color: #718ba5;
     font-size: 13px;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
+}
+
+.section-title {
+    font-size: 16px;
+    margin-bottom: 14px;
 }
 
 .grid {
@@ -69,76 +105,54 @@ body {
 }
 
 .card {
-    border-radius: 19px;
-    padding: 20px 10px;
-    min-height: 145px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 9px;
-    border: none;
+    background: #ffffffdc;
+    border: 1px solid #d6eaff;
+    border-radius: 20px;
+    padding: 21px 12px;
+    min-height: 140px;
+    text-align: left;
     cursor: pointer;
-    color: #26354b;
+    box-shadow: 0 5px 15px #204d7010;
+    transition: .2s;
 }
 
 .card:active {
     transform: scale(.96);
 }
 
-.icon { font-size: 34px; }
+.icon {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 13px;
+}
 
-.card h3 { font-size: 14px; }
+.card h3 {
+    font-size: 14px;
+    color: #183e65;
+    margin-bottom: 7px;
+}
 
 .card p {
     font-size: 11px;
-    color: #667386;
+    color: #8298ad;
+    line-height: 1.4;
+}
+
+.footer {
     text-align: center;
-}
-
-.green { background: #dff4e9; }
-.blue { background: #e2edff; }
-.purple { background: #eee5ff; }
-.orange { background: #fff0d8; }
-.pink { background: #ffe5ee; }
-.cyan { background: #def5f6; }
-
-.bottom {
-    margin-top: 22px;
-    background: white;
-    border-radius: 20px;
-    display: flex;
-    justify-content: space-around;
-    padding: 15px 5px;
-}
-
-.bottom button {
-    border: none;
-    background: none;
-    font-size: 12px;
-    color: #68778b;
-    cursor: pointer;
-}
-
-.bottom span {
-    display: block;
-    font-size: 21px;
-    margin-bottom: 5px;
-}
-
-footer {
-    text-align: center;
+    margin-top: 27px;
+    color: #8aa7c0;
     font-size: 11px;
-    color: #8994a3;
-    margin-top: 18px;
 }
+
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
-<header class="hero">
+<header class="header">
     <div class="logo">🕌</div>
     <h1>ISLAMIC LYCEUM</h1>
     <p>OFFICIAL STUDENT PORTAL</p>
@@ -146,63 +160,49 @@ footer {
 
 <h2 class="welcome">Assalomu alaykum! 👋</h2>
 <p class="subtitle">
-    Litsey portaliga xush kelibsiz!
+    Litsey portaliga xush kelibsiz.
     Kerakli bo‘limni tanlang.
 </p>
 
-<main class="grid">
+<h3 class="section-title">Asosiy bo‘limlar</h3>
 
-<button class="card green" onclick="openPage('Dars jadvali')">
+<div class="grid">
+
+<button class="card" onclick="openPage('Dars jadvali')">
     <span class="icon">📚</span>
     <h3>Dars jadvali</h3>
     <p>Guruhlar va haftalik darslar</p>
 </button>
 
-<button class="card blue" onclick="openPage('Direktor qabuli')">
+<button class="card" onclick="openPage('Direktor qabuli')">
     <span class="icon">📅</span>
     <h3>Direktor qabuli</h3>
-    <p>Uchrashuv vaqtini band qilish</p>
+    <p>Qabul uchun sana tanlash</p>
 </button>
 
-<button class="card purple" onclick="openPage('O‘qituvchilar')">
-    <span class="icon">👨‍🏫</span>
-    <h3>O‘qituvchilar</h3>
-    <p>Ustozlar haqida ma'lumot</p>
-</button>
-
-<button class="card orange" onclick="openPage('Litsey haqida')">
+<button class="card" onclick="openPage('Litsey haqida')">
     <span class="icon">🏛️</span>
     <h3>Litsey haqida</h3>
-    <p>Biz haqimizda</p>
+    <p>Biz haqimizda ma'lumot</p>
 </button>
 
-<button class="card pink" onclick="openPage('Hujjatlar')">
-    <span class="icon">📄</span>
-    <h3>Hujjatlar</h3>
-    <p>Nizom va qoidalar</p>
-</button>
-
-<button class="card cyan" onclick="openPage('Yangiliklar')">
+<button class="card" onclick="openPage('Yangiliklar')">
     <span class="icon">📢</span>
     <h3>Yangiliklar</h3>
-    <p>So‘nggi xabarlar</p>
+    <p>Litsey yangiliklari</p>
 </button>
 
-</main>
+<button class="card" onclick="openPage('Murojaat')">
+    <span class="icon">✉️</span>
+    <h3>Murojaat</h3>
+    <p>Bizga xabar yuboring</p>
+</button>
 
-<nav class="bottom">
-    <button onclick="location.reload()">
-        <span>⌂</span>Bosh sahifa
-    </button>
-    <button onclick="openPage('Dars jadvali')">
-        <span>▤</span>Jadval
-    </button>
-    <button onclick="openPage('Profil')">
-        <span>♙</span>Profil
-    </button>
-</nav>
+</div>
 
-<footer>Islamic Lyceum © 2026</footer>
+<footer class="footer">
+    ❄ Islamic Lyceum © 2026 ❄
+</footer>
 
 </div>
 
@@ -214,6 +214,24 @@ tg.expand();
 function openPage(name) {
     tg.showAlert(name + " bo‘limi tez orada ishga tushadi!");
 }
+
+// Doimiy qor animatsiyasi
+function createSnow() {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 13) + "px";
+    snow.style.opacity = 0.4 + Math.random() * 0.6;
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 14000);
+}
+
+setInterval(createSnow, 250);
 </script>
 
 </body>
