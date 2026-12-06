@@ -100,7 +100,7 @@ body{
    <span class="icon">📚</span><h3>Dars jadvali</h3>
    <p>Guruhlar va haftalik darslar</p>
   </button>
-  <button class="card" onclick="alertMessage('Direktor qabuli')">
+  <button class="card" onclick="showPage('director')">
    <span class="icon">📅</span><h3>Direktor qabuli</h3>
    <p>Qabul uchun sana tanlash</p>
   </button>
@@ -141,7 +141,26 @@ body{
  <div class="notice">🔵 Umumiy darslar ikkala guruh uchun bir xil vaqtda o‘tiladi.</div>
  <div id="scheduleContent"></div>
 </section>
+<section id="director" class="page">
+ <button class="back" onclick="showPage('home')">← Bosh sahifa</button>
 
+ <h2 class="welcome">📅 Direktor qabuli</h2>
+ <p class="subtitle">Qabul uchun ariza yuborish</p>
+
+ <form id="appointmentForm">
+  <input id="studentName" type="text" placeholder="Ism va familiya" required>
+
+  <input id="studentCourse" type="text" placeholder="Kurs va guruh" required>
+
+  <label for="appointmentDate">Qabul sanasi:</label>
+  <input id="appointmentDate" type="date" required>
+
+  <textarea id="appointmentReason" placeholder="Murojaat sababini yozing" required></textarea>
+
+  <button class="choice" type="submit">📩 Ariza yuborish</button>
+ </form>
+</section>
+ 
 <footer class="footer">❄ Islamic Lyceum © 2026 ❄</footer>
 </div>
 
@@ -235,6 +254,40 @@ function createSnow(){
  setTimeout(()=>snow.remove(),14000);
 }
 setInterval(createSnow,250);
+ document.getElementById('appointmentForm').addEventListener('submit', async function(e) {
+ e.preventDefault();
+
+ const submitButton = this.querySelector('button[type="submit"]');
+ submitButton.disabled = true;
+ submitButton.textContent = 'Yuborilmoqda...';
+
+ try {
+  const response = await fetch('https://islamic-lyceum-server.onrender.com/api/appointment', {
+   method: 'POST',
+   headers: {'Content-Type': 'application/json'},
+   body: JSON.stringify({
+    initData: tg.initData,
+    name: document.getElementById('studentName').value,
+    course: document.getElementById('studentCourse').value,
+    date: document.getElementById('appointmentDate').value,
+    reason: document.getElementById('appointmentReason').value
+   })
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) throw new Error(result.error || 'Xatolik');
+
+  tg.showAlert('Arizangiz yuborildi!');
+  this.reset();
+
+ } catch (error) {
+  tg.showAlert('Ariza yuborilmadi: ' + error.message);
+ } finally {
+  submitButton.disabled = false;
+  submitButton.textContent = '📩 Ariza yuborish';
+ }
+});
 </script>
 </body>
 </html>
