@@ -307,9 +307,22 @@ tg.expand();
 // O'quvchining Telegram ismini chiqarish
 const telegramUser = tg.initDataUnsafe?.user;
 
-if (telegramUser && telegramUser.first_name) {
- document.getElementById('greetingTitle').textContent =
-  'Assalomu alaykum, ' + telegramUser.first_name + '! 👋';
+if (telegramUser) {
+ const fullName = [telegramUser.first_name, telegramUser.last_name]
+  .filter(Boolean).join(' ');
+
+ document.getElementById('profileName').textContent =
+  fullName || 'O‘quvchi';
+
+ document.getElementById('profileUsername').textContent =
+  telegramUser.username
+   ? '@' + telegramUser.username
+   : 'Username mavjud emas';
+
+ if (telegramUser.first_name) {
+  document.getElementById('greetingTitle').textContent =
+   'Assalomu alaykum, ' + telegramUser.first_name + '! 👋';
+ }
 }
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>{
