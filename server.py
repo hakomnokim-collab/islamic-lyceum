@@ -8,7 +8,7 @@ from urllib.parse import parse_qsl
 import telebot
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-
+from sqlalchemy import create_engine, text
 app = Flask(__name__)
 
 CORS(app, resources={
