@@ -701,6 +701,23 @@ def lost_found_api():
                     "photo_mime": photo_mime,
                 },
             ).scalar_one()
+        # The listing is active immediately; send the director a heads-up separately.
+        if DIRECTOR_ID > 0:
+            try:
+                kind_label = "YO‘QOTDIM" if item_type == "lost" else "TOPDIM"
+                notice = (
+                    f"🔎 YANGI LOST & FOUND E’LONI\n\n"
+                    f"🆔 Raqami: #{item_id}\n"
+                    f"📌 Turi: {kind_label}\n"
+                    f"📦 Buyum: {title}\n"
+                    f"📍 Joy: {location}\n"
+                    f"📝 Tafsilot: {description[:700]}\n\n"
+                    "E’lon Mini App'dagi Lost & Found bo‘limida ko‘rinadi."
+                )
+                bot.send_message(DIRECTOR_ID, notice)
+            except Exception:
+                app.logger.exception("Lost & Found haqida direktorga bildirishnoma yuborilmadi")
+
         return jsonify({"success": True, "id": item_id}), 201
     except Exception:
         app.logger.exception("Lost & Found e'lonini saqlashda xatolik")
@@ -905,6 +922,87 @@ def review_book_api(book_id):
     except Exception:
         app.logger.exception("Kitobni tasdiqlashda xatolik")
         return jsonify({"error": "Kitob holatini yangilashda xatolik"}), 500
+
+
+@app.route("/api/books/manage", methods=["GET", "OPTIONS"])
+def manage_books_api():
+    """List all library submissions for the verified director bot only."""
+    if request.method == "OPTIONS":
+        return "", 204
+    if not _bot_secret_is_valid():
+        return jsonify({"error": "Bot ruxsati tasdiqlanmadi"}), 403
+
+    try:
+        telegram_id = int(request.args.get("telegram_id", "0"))
+    except (TypeError, ValueError):
+        return jsonify({"error": "Telegram ID noto'g'ri"}), 400
+
+    if DIRECTOR_ID == 0 or telegram_id != DIRECTOR_ID:
+        return jsonify({"error": "Faqat direktor kitoblarni boshqara oladi"}), 403
+
+    try:
+        with engine.connect() as conn:
+            rows = conn.execute(
+                text(
+                    """
+                    SELECT id, title, author, status, created_at
+                    FROM library_books
+                    ORDER BY created_at DESC
+                    LIMIT 100
+                    """
+                )
+            ).mappings().all()
+
+        items = [
+            {
+                "id": row["id"],
+                "title": row["title"],
+                "author": row["author"],
+                "status": row["status"],
+                "created_at": row["created_at"].isoformat(),
+            }
+            for row in rows
+        ]
+        return jsonify({"success": True, "books": items})
+    except Exception:
+        app.logger.exception("Kitoblar ro'yxatini olishda xatolik")
+        return jsonify({"error": "Kitoblar ro'yxatini olishda xatolik"}), 500
+
+
+@app.route("/api/books/<int:book_id>", methods=["DELETE", "OPTIONS"])
+def delete_book_api(book_id):
+    """Permanently remove a library entry after secret and director checks."""
+    if request.method == "OPTIONS":
+        return "", 204
+    if not _bot_secret_is_valid():
+        return jsonify({"error": "Bot ruxsati tasdiqlanmadi"}), 403
+
+    data = request.get_json(silent=True) or {}
+    try:
+        telegram_id = int(data.get("telegram_id", 0))
+    except (TypeError, ValueError):
+        return jsonify({"error": "Telegram ID noto'g'ri"}), 400
+
+    if DIRECTOR_ID == 0 or telegram_id != DIRECTOR_ID:
+        return jsonify({"error": "Faqat direktor kitobni o'chira oladi"}), 403
+
+    try:
+        with engine.begin() as conn:
+            result = conn.execute(
+                text("DELETE FROM library_books WHERE id = :id"),
+                {"id": book_id},
+            )
+            if result.rowcount == 0:
+                return jsonify({"error": "Kitob topilmadi yoki avval o'chirilgan"}), 404
+
+        return jsonify({
+            "success": True,
+            "id": book_id,
+            "message": "Kitob kutubxonadan o'chirildi",
+        })
+    except Exception:
+        app.logger.exception("Kitobni o'chirishda xatolik")
+        return jsonify({"error": "Kitobni o'chirishda xatolik"}), 500
 
 
 @app.route("/api/books/<int:book_id>/file", methods=["GET"])
