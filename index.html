@@ -312,8 +312,22 @@ if (telegramUser && telegramUser.first_name) {
   'Assalomu alaykum, ' + telegramUser.first_name + '! 👋';
 }
 function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+
  document.getElementById(id).classList.add('active');
+
+ document.querySelectorAll('.nav-btn').forEach(btn=>{
+  btn.classList.remove('active');
+ });
+
+ const activeButton = document.getElementById('nav-' + id);
+
+ if(activeButton){
+  activeButton.classList.add('active');
+ }
+
  window.scrollTo(0,0);
 }
 
