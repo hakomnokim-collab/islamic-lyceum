@@ -182,6 +182,54 @@ def appointment():
         "message": "Arizangiz muvaffaqiyatli saqlandi!"
     }), 201
 
+@app.route("/api/my-appointments", methods=["POST", "OPTIONS"])
+def my_appointments():
+    if request.method == "OPTIONS":
+        return "", 204
+
+    data = request.get_json(silent=True) or {}
+    user = check_telegram_data(data.get("initData", ""))
+
+    if not user:
+        return jsonify({"error": "Telegram tekshiruvi amalga oshmadi"}), 403
+
+    try:
+        with engine.connect() as conn:
+            rows = conn.execute(
+                text("""
+                    SELECT id, student_name, course,
+                           appointment_date, reason, status, created_at
+                    FROM appointments
+                    WHERE telegram_id = :telegram_id
+                    ORDER BY created_at DESC
+                """),
+                {"telegram_id": int(user["id"])}
+            ).mappings().all()
+
+        appointments = [
+            {
+                "id": row["id"],
+                "name": row["student_name"],
+                "course": row["course"],
+                "date": row["appointment_date"].isoformat(),
+                "reason": row["reason"],
+                "status": row["status"],
+                "created_at": row["created_at"].isoformat()
+            }
+            for row in rows
+        ]
+
+        return jsonify({
+            "success": True,
+            "appointments": appointments
+        })
+
+    except Exception:
+        app.logger.exception("Arizalarni olishda xatolik")
+        return jsonify({
+            "error": "Arizalarni olishda xatolik"
+        }), 500
+
 
 if __name__ == "__main__":
     app.run(
