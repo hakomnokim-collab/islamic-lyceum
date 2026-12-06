@@ -12,7 +12,7 @@ from sqlalchemy import create_engine, text
 app = Flask(__name__)
 
 CORS(app, resources={
-    r"/api/*": {
+  r"/api/.*": {
         "origins": "https://hakomnokim-collab.github.io"
     }
 })
