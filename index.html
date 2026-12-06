@@ -695,6 +695,83 @@ body[data-theme="dark"] .team-role{color:#9cc5e4}
 body[data-theme="dark"] .team-person strong{color:#eff8ff}
 body[data-theme="dark"] .team-person a{color:#77c8ff}
 
+
+
+/* PROFILE INFO SHORTCUT + LIGHT THEME CONTRAST FIX */
+.profile-info-link{
+ width:100%;display:flex;align-items:center;gap:13px;margin:13px 0 4px;padding:14px;
+ border:1px solid rgba(255,255,255,.98);border-radius:20px;
+ background:linear-gradient(145deg,#ffffff,#e4f3ff);
+ color:#173f63;text-align:left;cursor:pointer;
+ box-shadow:0 5px 0 #b7d7ed,0 10px 18px rgba(24,79,122,.12),inset 0 2px 3px #fff;
+ transition:transform .16s ease,box-shadow .16s ease;
+}
+.profile-info-link:active{transform:translateY(3px);box-shadow:0 2px 0 #b7d7ed,0 4px 8px rgba(24,79,122,.1)}
+.profile-info-icon{
+ width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;
+ border:1px solid #fff;border-radius:14px;background:linear-gradient(145deg,#fff,#cce8fb);
+ box-shadow:0 4px 0 #a9cde7,0 7px 12px rgba(20,76,120,.13);font-size:23px;
+}
+.profile-info-copy{min-width:0;display:flex;flex:1;flex-direction:column;gap:4px}
+.profile-info-copy strong{font-size:13px;font-weight:900;color:#123f65}
+.profile-info-copy small{font-size:11px;line-height:1.4;color:#58758f}
+.profile-info-arrow{font-size:28px;line-height:1;color:#4f83aa;text-shadow:0 1px 0 #fff}
+
+/* Make every common text surface high-contrast in daytime mode.
+   The dark hero/header deliberately keep their white typography. */
+body[data-theme="light"]{color:#173f63;color-scheme:light}
+body[data-theme="light"] .welcome,
+body[data-theme="light"] .section-title,
+body[data-theme="light"] .about-section-title{color:#123f65!important}
+body[data-theme="light"] .subtitle,
+body[data-theme="light"] .footer{color:#58758f!important}
+body[data-theme="light"] .card,
+body[data-theme="light"] .day,
+body[data-theme="light"] .notice,
+body[data-theme="light"] .news-card,
+body[data-theme="light"] .about-card,
+body[data-theme="light"] .profile-panel,
+body[data-theme="light"] .profile-identity{color:#173f63!important}
+body[data-theme="light"] .card h3,
+body[data-theme="light"] .day h3,
+body[data-theme="light"] .about-card h3,
+body[data-theme="light"] .profile-panel h3,
+body[data-theme="light"] .profile-identity h3{color:#123f65!important}
+body[data-theme="light"] .card p,
+body[data-theme="light"] .about-card p,
+body[data-theme="light"] .about-card li,
+body[data-theme="light"] .profile-identity p,
+body[data-theme="light"] .profile-hint,
+body[data-theme="light"] .news-caption,
+body[data-theme="light"] .news-date{color:#496b86!important}
+body[data-theme="light"] .notice,
+body[data-theme="light"] .lesson,
+body[data-theme="light"] .tag{color:#365d7b!important}
+body[data-theme="light"] .about-year{color:#174b78!important}
+body[data-theme="light"] .about-contact{color:#174b78!important}
+body[data-theme="light"] .team-role{color:#456d8c!important}
+body[data-theme="light"] .team-person strong{color:#173f63!important}
+body[data-theme="light"] .team-person a{color:#126fae!important}
+body[data-theme="light"] .profile-option,
+body[data-theme="light"] .profile-theme-button,
+body[data-theme="light"] .profile-info-link{color:#234f72!important}
+body[data-theme="light"] .profile-info-copy strong{color:#123f65!important}
+body[data-theme="light"] .profile-info-copy small{color:#496b86!important}
+body[data-theme="light"] #appointmentForm label{color:#365d7b!important}
+body[data-theme="light"] #appointmentForm input,
+body[data-theme="light"] #appointmentForm textarea{color:#173f63!important;caret-color:#174b78}
+body[data-theme="light"] .back,
+body[data-theme="light"] .choice,
+body[data-theme="light"] .news-refresh{color:#123f65}
+body[data-theme="light"] .nav-btn{color:#476b88}
+body[data-theme="light"] .nav-btn.active{color:#103e68}
+
+body[data-theme="dark"] .profile-info-link{color:#eaf6ff;background:linear-gradient(145deg,#233f59,#102a43);border-color:rgba(202,230,248,.2);box-shadow:0 4px 0 #071d32,0 8px 15px rgba(0,0,0,.24),inset 0 1px 2px rgba(255,255,255,.1)}
+body[data-theme="dark"] .profile-info-icon{background:linear-gradient(145deg,#294c69,#132f4a);border-color:rgba(202,230,248,.18);box-shadow:0 3px 0 #071d32,0 6px 10px rgba(0,0,0,.23)}
+body[data-theme="dark"] .profile-info-copy strong{color:#f0f8ff}
+body[data-theme="dark"] .profile-info-copy small{color:#b9d0e4}
+body[data-theme="dark"] .profile-info-arrow{color:#a9d9fa;text-shadow:none}
+
 </style>
 </head>
 <body>
@@ -728,10 +805,6 @@ body[data-theme="dark"] .team-person a{color:#77c8ff}
   <button class="card" onclick="showPage('news')">
    <span class="icon">📢</span><h3 data-i18n="newsCard">Yangiliklar</h3>
    <p data-i18n="newsCardDesc">Litsey yangiliklari</p>
-  </button>
-  <button class="card" onclick="showPage('info')">
-   <span class="icon">ℹ️</span><h3 data-i18n="infoCard">Ma’lumotlar</h3>
-   <p data-i18n="infoCardDesc">Ilova va loyiha jamoasi haqida</p>
   </button>
 </div>
 </main>
@@ -817,7 +890,7 @@ body[data-theme="dark"] .team-person a{color:#77c8ff}
 
 
 <section id="info" class="page">
- <button class="back" onclick="showPage('home')" data-i18n="backHome">← Bosh sahifa</button>
+ <button class="back" onclick="showPage('profile')" data-i18n="backProfile">← Profilga qaytish</button>
  <h2 class="welcome" data-i18n="infoTitle">ℹ️ Ma’lumotlar</h2>
  <p class="subtitle" data-i18n="infoSubtitle">Ilova va loyiha jamoasi haqida</p>
 
@@ -917,6 +990,14 @@ body[data-theme="dark"] .team-person a{color:#77c8ff}
    <span class="theme-switch"><span class="theme-switch-knob"></span></span>
   </button>
  </div>
+ <button type="button" class="profile-info-link" onclick="showPage('info')">
+  <span class="profile-info-icon">ℹ️</span>
+  <span class="profile-info-copy">
+   <strong data-i18n="infoCard">Ma’lumotlar</strong>
+   <small data-i18n="infoCardDesc">Ilova va loyiha jamoasi haqida</small>
+  </span>
+  <span class="profile-info-arrow" aria-hidden="true">›</span>
+ </button>
 </section>
  <!-- DIREKTOR PANELI -->
 <section id="admin" class="page">
@@ -1008,7 +1089,7 @@ const translations = {
   newsTitle:'📢 Litsey yangiliklari',newsSubtitle:'Litsey hayotidagi so‘nggi xabarlar',refreshNews:'↻ Yangiliklarni yangilash',directorTitle:'📅 Direktor qabuli',directorSubtitle:'Qabul uchun ariza yuborish',
   studentNamePlaceholder:'Ism va familiya',studentCoursePlaceholder:'Kurs va guruh',appointmentDateLabel:'Qabul sanasi:',appointmentReasonPlaceholder:'Murojaat sababini yozing',submitAppointment:'📩 Ariza yuborish',applicationsTitle:'📄 Arizalarim',applicationsSubtitle:'Yuborgan murojaatlaringiz holati',backHome:'← Bosh sahifa',
   profileTitle:'👤 Profil',profileSubtitle:'Shaxsiy ma’lumotlar va sozlamalar',telegramAccount:'TELEGRAM HISOBI',languageTitle:'Til',languageHint:'Ilova tilini tanlang',themeTitle:'Mavzu',themeHint:'Kunduzgi yoki tungi ko‘rinish',lightTheme:'Kunduzgi rejim',darkTheme:'Tungi rejim',
-  navHome:'Bosh sahifa',navApplications:'Arizalarim',navProfile:'Profil',navDirector:'Direktor',adminTitle:'🛡️ Direktor paneli',adminSubtitle:'Kelgan arizalarni boshqarish',usernameMissing:'Username mavjud emas'
+  backProfile:'← Profilga qaytish',navHome:'Bosh sahifa',navApplications:'Arizalarim',navProfile:'Profil',navDirector:'Direktor',adminTitle:'🛡️ Direktor paneli',adminSubtitle:'Kelgan arizalarni boshqarish',usernameMissing:'Username mavjud emas'
  },
  ru: {
   greeting:'Здравствуйте! 👋',homeWelcome:'Добро пожаловать в портал лицея. Выберите нужный раздел.',mainSections:'Основные разделы',
@@ -1019,7 +1100,7 @@ const translations = {
   newsTitle:'📢 Новости лицея',newsSubtitle:'Последние новости из жизни лицея',refreshNews:'↻ Обновить новости',directorTitle:'📅 Приём директора',directorSubtitle:'Подать заявку на приём',
   studentNamePlaceholder:'Имя и фамилия',studentCoursePlaceholder:'Курс и группа',appointmentDateLabel:'Дата приёма:',appointmentReasonPlaceholder:'Напишите причину обращения',submitAppointment:'📩 Отправить заявку',applicationsTitle:'📄 Мои заявки',applicationsSubtitle:'Статус отправленных обращений',backHome:'← На главную',
   profileTitle:'👤 Профиль',profileSubtitle:'Личные данные и настройки',telegramAccount:'АККАУНТ TELEGRAM',languageTitle:'Язык',languageHint:'Выберите язык приложения',themeTitle:'Тема',themeHint:'Светлый или тёмный режим',lightTheme:'Дневная тема',darkTheme:'Ночная тема',
-  navHome:'Главная',navApplications:'Мои заявки',navProfile:'Профиль',navDirector:'Директор',adminTitle:'🛡️ Панель директора',adminSubtitle:'Управление поступившими заявками',usernameMissing:'Имя пользователя не указано'
+  backProfile:'← Вернуться в профиль',navHome:'Главная',navApplications:'Мои заявки',navProfile:'Профиль',navDirector:'Директор',adminTitle:'🛡️ Панель директора',adminSubtitle:'Управление поступившими заявками',usernameMissing:'Имя пользователя не указано'
  }
 };
 let currentLanguage = 'uz';
@@ -1072,7 +1153,8 @@ function showPage(id){
   btn.classList.remove('active');
  });
 
- const activeButton = document.getElementById('nav-' + id);
+ const navPageId = id === 'info' ? 'profile' : id;
+ const activeButton = document.getElementById('nav-' + navPageId);
 
  if(activeButton){
   activeButton.classList.add('active');
