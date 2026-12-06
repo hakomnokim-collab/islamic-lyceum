@@ -1,3 +1,212 @@
+import os
+import hmac
+import hashlib
+import json
+import time
+from datetime import date
+from urllib.parse import parse_qsl
+
+import telebot
+from flask import Flask, request, jsonify
+from flask_cors import CORS
+from sqlalchemy import create_engine, text
+
+app = Flask(__name__)
+
+CORS(
+    app,
+    resources={
+        r"/api/.*": {
+            "origins": "https://hakomnokim-collab.github.io"
+        }
+    },
+)
+
+# Environment variables
+TOKEN = os.getenv("BOT_TOKEN")
+if not TOKEN:
+    raise RuntimeError("BOT_TOKEN sozlanmagan")
+
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+if not DATABASE_URL:
+    raise RuntimeError("DATABASE_URL sozlanmagan")
+
+# Remove surrounding quotes if they were accidentally included in Render.
+if len(DATABASE_URL) >= 2 and DATABASE_URL[0] == DATABASE_URL[-1] and DATABASE_URL[0] in ("'", '"'):
+    DATABASE_URL = DATABASE_URL[1:-1]
+
+# Use the psycopg 3 driver installed through requirements.txt.
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgres://", "postgresql+psycopg://", 1
+    )
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql://", "postgresql+psycopg://", 1
+    )
+elif not DATABASE_URL.startswith("postgresql+psycopg://"):
+    raise RuntimeError("DATABASE_URL PostgreSQL manzili noto‘g‘ri")
+
+GROUP_ID = -1006028431995
+try:
+    DIRECTOR_ID = int(os.getenv("DIRECTOR_ID", "0"))
+except ValueError as exc:
+    raise RuntimeError("DIRECTOR_ID raqam bo‘lishi kerak") from exc
+
+bot = telebot.TeleBot(TOKEN)
+engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+
+# Create the appointments table and its lookup index.
+with engine.begin() as conn:
+    conn.execute(
+        text(
+            """
+            CREATE TABLE IF NOT EXISTS appointments (
+                id BIGSERIAL PRIMARY KEY,
+                telegram_id BIGINT NOT NULL,
+                student_name TEXT NOT NULL,
+                course TEXT NOT NULL,
+                appointment_date DATE NOT NULL,
+                reason TEXT NOT NULL,
+                status TEXT NOT NULL DEFAULT 'Kutilmoqda',
+                created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
+    )
+    conn.execute(
+        text(
+            """
+            CREATE INDEX IF NOT EXISTS idx_appointments_telegram_id
+            ON appointments (telegram_id)
+            """
+        )
+    )
+
+
+def check_telegram_data(init_data):
+    """Validate Telegram Mini App initData and return its user object."""
+    try:
+        if not isinstance(init_data, str) or not init_data:
+            return None
+
+        data = dict(parse_qsl(init_data, keep_blank_values=True))
+        received_hash = data.pop("hash", None)
+        if not received_hash:
+            return None
+
+        user_json = data.get("user")
+        auth_date_value = data.get("auth_date")
+        if not user_json or not auth_date_value:
+            return None
+
+        return None
+
+
+@app.route("/")
+def home():
+    return "Islamic Lyceum server ishlayapti!"
+
+
+@app.route("/api/appointment", methods=["POST", "OPTIONS"])
+def appointment():
+    if request.method == "OPTIONS":
+        return "", 204
+
+    data = request.get_json(silent=True) or {}
+    user = check_telegram_data(data.get("initData", ""))
+    if not user:
+        return jsonify({"error": "Telegram tekshiruvi amalga oshmadi"}), 403
+
+    name = str(data.get("name", "")).strip()
+    course = str(data.get("course", "")).strip()
+    appointment_date = str(data.get("date", "")).strip()
+    reason = str(data.get("reason", "")).strip()
+
+    if not all([name, course, appointment_date, reason]):
+        return jsonify({"error": "Barcha maydonlarni to‘ldiring"}), 400
+
+    if any(len(value) > 1000 for value in [name, course, appointment_date, reason]):
+        return jsonify({"error": "Ma'lumot juda uzun"}), 400
+
+    try:
+        parsed_date = date.fromisoformat(appointment_date)
+    except ValueError:
+        return jsonify({"error": "Qabul sanasi noto‘g‘ri"}), 400
+
+    try:
+        with engine.begin() as conn:
+            appointment_id = conn.execute(
+                text(
+                    """
+                    INSERT INTO appointments
+                        (telegram_id, student_name, course, appointment_date, reason)
+                    VALUES
+                        (:telegram_id, :name, :course, :appointment_date, :reason)
+                    RETURNING id
+                    """
+                ),
+                {
+                    "telegram_id": int(user["id"]),
+                    "name": name,
+                    "course": course,
+                    "appointment_date": parsed_date,
+                    "reason": reason,
+                },
+            ).scalar_one()
+    except Exception:
+        app.logger.exception("Arizani bazaga saqlashda xatolik")
+        return jsonify({"error": "Arizani saqlashda xatolik"}), 500
+
+    message = (
+        "📩 YANGI DIREKTOR QABULI ARIZASI\n\n"
+        f"🆔 Ariza raqami: {appointment_id}\n"
+        f"👤 Ism-familiya: {name}\n"
+        f"🎓 Kurs/guruh: {course}\n"
+        f"📅 Sana: {appointment_date}\n"
+        f"📝 Sabab: {reason}\n"
+        f"🆔 Telegram ID: {user['id']}\n"
+        "⏳ Holati: Kutilmoqda"
+    )
+
+    try:
+        bot.send_message(GROUP_ID, message)
+    except Exception:
+        app.logger.exception("Guruhga xabar yuborilmadi")
+        return jsonify(
+            {
+            user = check_telegram_data(data.get("initData", ""))
+    if not user:
+        return jsonify({"error": "Telegram tekshiruvi amalga oshmadi"}), 403
+
+    try:
+        with engine.connect() as conn:
+            rows = conn.execute(
+                text(
+                    """
+                    SELECT id, student_name, course, appointment_date,
+                           reason, status, created_at
+                    FROM appointments
+                    WHERE telegram_id = :telegram_id
+                    ORDER BY created_at DESC
+                    """
+                ),
+                {"telegram_id": int(user["id"])},
+            ).mappings().all()
+
+        appointments = [
+            {
+                "id": row["id"],
+                "name": row["student_name"],
+                "course": row["course"],
+                "date": row["appointment_date"].isoformat(),
+                "reason": row["reason"],
+                "status": row["status"],
+                "created_at": row["created_at"].isoformat(),
+            }
+            for row in rows
+        ]
+        return jsonify({"success": True, "appointments": appointments})
     except Exception:
         app.logger.exception("Arizalarni olishda xatolik")
         return jsonify({"error": "Arizalarni olishda xatolik"}), 500
@@ -44,7 +253,6 @@ def director_appointments():
     except Exception:
         app.logger.exception("Direktor arizalarini olishda xatolik")
         return jsonify({"error": "Server xatoligi"}), 500
-
 
 @app.route("/api/update-appointment-status", methods=["POST", "OPTIONS"])
 def update_appointment_status():
