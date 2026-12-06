@@ -189,24 +189,33 @@ body{padding-bottom:85px}
  overflow:hidden;
 }
 .news-image-button {
- display:block;
+ display:flex;
+ align-items:center;
+ justify-content:center;
  width:100%;
+ min-height:0;
+ max-height:72vh;
  padding:0;
  margin:0 0 12px;
  border:0;
  border-radius:14px;
- overflow:hidden;
- background:#e6f3ff;
+ overflow:visible;
+ background:transparent;
  cursor:zoom-in;
  text-align:center;
+ -webkit-appearance:none;
+ appearance:none;
+ touch-action:manipulation;
 }
 .news-image {
  display:block;
- width:100%;
+ width:auto;
  height:auto;
- max-height:65vh;
+ max-width:100%;
+ max-height:72vh;
  object-fit:contain;
  object-position:center;
+ margin:0 auto;
  border-radius:14px;
  background:#e6f3ff;
 }
@@ -217,46 +226,57 @@ body{padding-bottom:85px}
 .news-image-modal {
  position:fixed;
  inset:0;
- z-index:1000;
- display:flex;
+ z-index:2147483000;
+ display:none !important;
  align-items:center;
  justify-content:center;
- padding: max(16px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
- background:rgba(3,14,28,.94);
+ padding:max(12px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
+ background:rgba(3,14,28,.96);
 }
-.news-image-modal[hidden] { display:none; }
+.news-image-modal.is-open {
+ display:flex !important;
+}
 .news-image-viewer {
- width:min(100%, 900px);
+ position:relative;
+ width:100%;
+ max-width:1100px;
  max-height:100%;
  display:flex;
  flex-direction:column;
  align-items:center;
- gap:12px;
+ justify-content:center;
+ gap:10px;
 }
 .news-image-close {
  align-self:flex-end;
- width:42px;
- height:42px;
- border:1px solid #ffffff55;
+ flex:0 0 auto;
+ width:44px;
+ height:44px;
+ border:1px solid #ffffff70;
  border-radius:50%;
- background:#ffffff20;
+ background:rgba(255,255,255,.18);
  color:#fff;
- font-size:25px;
+ font-size:28px;
  line-height:1;
  cursor:pointer;
+ touch-action:manipulation;
 }
 .news-image-full {
  display:block;
- max-width:100%;
- max-height:calc(100vh - 115px);
- max-height:calc(100dvh - 115px);
  width:auto;
  height:auto;
+ max-width:calc(100vw - 20px);
+ max-height:calc(100vh - 125px);
+ max-height:calc(100dvh - 125px);
  object-fit:contain;
- border-radius:12px;
+ object-position:center;
+ border-radius:10px;
 }
 .news-image-modal-caption {
- max-width:100%;
+ width:100%;
+ max-width:760px;
+ max-height:18vh;
+ overflow-y:auto;
  color:#fff;
  font-size:14px;
  line-height:1.5;
@@ -264,7 +284,7 @@ body{padding-bottom:85px}
  white-space:pre-wrap;
  overflow-wrap:anywhere;
 }
-body.news-modal-open { overflow:hidden; }
+body.news-modal-open { overflow:hidden; touch-action:none; }
 .news-caption {
  color:#183e65;
  font-size:14px;
@@ -453,7 +473,7 @@ body.news-modal-open { overflow:hidden; }
 </div>
 
 <!-- Rasmni bosganda katta ko‘rinishda ochiladigan oyna -->
-<div id="newsImageModal" class="news-image-modal" hidden aria-hidden="true">
+<div id="newsImageModal" class="news-image-modal" aria-hidden="true" role="presentation">
  <div class="news-image-viewer" role="dialog" aria-modal="true" aria-label="Yangilik rasmi">
   <button class="news-image-close" type="button" aria-label="Yopish" onclick="closeNewsImage()">&times;</button>
   <img id="newsImageFull" class="news-image-full" alt="Yangilik rasmi">
@@ -524,19 +544,33 @@ function escapeHTML(value){
  }[char]));
 }
 
-// Yangilik rasmini to‘liq ekranda ko‘rsatish
+// Yangilik rasmini ekranda kattalashtirib ko‘rsatish
+let lastNewsImageTrigger = null;
+
 function openNewsImage(src, caption){
  const modal = document.getElementById('newsImageModal');
  const fullImage = document.getElementById('newsImageFull');
  const captionElement = document.getElementById('newsImageCaption');
  if(!modal || !fullImage || !src) return;
 
- fullImage.src = src;
- fullImage.alt = caption || 'Islamic Lyceum yangiligi';
+ lastNewsImageTrigger = document.activeElement;
+ fullImage.onload = () => {
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('news-modal-open');
+ };
+ fullImage.onerror = () => {
+  closeNewsImage();
+  if(tg && tg.showAlert) tg.showAlert('Rasmni katta ko‘rinishda ochib bo‘lmadi. Internet aloqasini tekshiring.');
+ };
  captionElement.textContent = caption || '';
- modal.hidden = false;
- modal.setAttribute('aria-hidden', 'false');
- document.body.classList.add('news-modal-open');
+ fullImage.src = src;
+
+ if(fullImage.complete && fullImage.naturalWidth > 0){
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('news-modal-open');
+ }
 }
 
 function closeNewsImage(){
@@ -544,17 +578,36 @@ function closeNewsImage(){
  const fullImage = document.getElementById('newsImageFull');
  if(!modal) return;
 
- modal.hidden = true;
+ modal.classList.remove('is-open');
  modal.setAttribute('aria-hidden', 'true');
- if(fullImage) fullImage.removeAttribute('src');
  document.body.classList.remove('news-modal-open');
+ if(fullImage){
+  fullImage.onload = null;
+  fullImage.onerror = null;
+  fullImage.removeAttribute('src');
+ }
+ if(lastNewsImageTrigger && typeof lastNewsImageTrigger.focus === 'function'){
+  lastNewsImageTrigger.focus();
+ }
+ lastNewsImageTrigger = null;
 }
 
-// Rasm atrofidagi qoramtir joyni bosish yoki Escape tugmasi bilan yopish
+// Delegated click: dinamically yuklangan rasmlarda ham ishlaydi.
 document.addEventListener('click', event => {
+ const target = event.target instanceof Element ? event.target : null;
+ const imageButton = target ? target.closest('.news-image-button') : null;
+ if(imageButton){
+  event.preventDefault();
+  const image = imageButton.querySelector('img');
+  if(image){
+   openNewsImage(image.currentSrc || image.src, imageButton.dataset.caption || '');
+  }
+  return;
+ }
  const modal = document.getElementById('newsImageModal');
  if(modal && event.target === modal) closeNewsImage();
 });
+
 document.addEventListener('keydown', event => {
  if(event.key === 'Escape') closeNewsImage();
 });
@@ -594,6 +647,7 @@ async function loadNews(){
     imageButton.className = 'news-image-button';
     imageButton.type = 'button';
     imageButton.setAttribute('aria-label', 'Yangilik rasmini kattalashtirib ko‘rish');
+    imageButton.dataset.caption = item.caption || '';
 
     const image = document.createElement('img');
     image.className = 'news-image';
@@ -602,7 +656,6 @@ async function loadNews(){
     image.loading = 'lazy';
     image.referrerPolicy = 'no-referrer';
     image.onerror = () => { imageButton.hidden = true; };
-    imageButton.addEventListener('click', () => openNewsImage(item.photo_url, item.caption || ''));
 
     imageButton.appendChild(image);
     card.appendChild(imageButton);
