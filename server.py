@@ -450,6 +450,43 @@ def news_api():
         return jsonify({"error": "Yangilikni saqlashda xatolik"}), 500
 
 
+@app.route("/api/news/<int:news_id>", methods=["DELETE", "OPTIONS"])
+def delete_news(news_id):
+    """Delete one published news post; only the authenticated director bot can do this."""
+    if request.method == "OPTIONS":
+        return "", 204
+
+    if not NEWS_BOT_SECRET:
+        return jsonify({"error": "NEWS_BOT_SECRET serverda sozlanmagan"}), 503
+
+    supplied_secret = request.headers.get("X-News-Bot-Secret", "")
+    if not hmac.compare_digest(supplied_secret, NEWS_BOT_SECRET):
+        return jsonify({"error": "Ruxsat berilmagan"}), 403
+
+    data = request.get_json(silent=True) or {}
+    try:
+        telegram_id = int(data.get("telegram_id", 0))
+    except (ValueError, TypeError):
+        return jsonify({"error": "Telegram ID noto'g'ri"}), 400
+
+    if DIRECTOR_ID == 0 or telegram_id != DIRECTOR_ID:
+        return jsonify({"error": "Faqat direktor yangilikni o'chira oladi"}), 403
+
+    try:
+        with engine.begin() as conn:
+            result = conn.execute(
+                text("DELETE FROM news_posts WHERE id = :id"),
+                {"id": news_id},
+            )
+            if result.rowcount == 0:
+                return jsonify({"error": "Yangilik topilmadi"}), 404
+
+        return jsonify({"success": True, "id": news_id, "message": "Yangilik o'chirildi"})
+    except Exception:
+        app.logger.exception("Yangilikni o'chirishda xatolik")
+        return jsonify({"error": "Yangilikni o'chirishda xatolik"}), 500
+
+
 @app.route("/api/news/<int:news_id>/photo", methods=["GET"])
 def news_photo(news_id):
     try:
