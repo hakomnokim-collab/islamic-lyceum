@@ -177,6 +177,49 @@ body{
 }
 
 body{padding-bottom:85px}
+
+/* LITSEY YANGILIKLARI */
+.news-card {
+ background:rgba(255,255,255,.88);
+ border:1px solid #d6eaff;
+ border-radius:20px;
+ padding:14px;
+ margin-bottom:16px;
+ box-shadow:0 6px 18px #204d7015;
+ overflow:hidden;
+}
+.news-image {
+ display:block;
+ width:100%;
+ aspect-ratio:16/9;
+ object-fit:cover;
+ border-radius:14px;
+ margin-bottom:12px;
+ background:#e6f3ff;
+}
+.news-caption {
+ color:#183e65;
+ font-size:14px;
+ line-height:1.55;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.news-date {
+ color:#8298ad;
+ font-size:11px;
+ margin-top:10px;
+}
+.news-refresh {
+ width:100%;
+ border:1px solid #c9e2f7;
+ background:#edf6ff;
+ color:#174b78;
+ border-radius:13px;
+ padding:12px;
+ margin-bottom:14px;
+ font-weight:bold;
+}
+
 </style>
 </head>
 <body>
@@ -207,12 +250,11 @@ body{padding-bottom:85px}
    <span class="icon">🏛️</span><h3>Litsey haqida</h3>
    <p>Biz haqimizda ma'lumot</p>
   </button>
-  <button class="card" onclick="alertMessage('Yangiliklar')">
+  <button class="card" onclick="showPage('news')">
    <span class="icon">📢</span><h3>Yangiliklar</h3>
    <p>Litsey yangiliklari</p>
   </button>
- 
- </div>
+</div>
 </main>
 
 <section id="courses" class="page">
@@ -237,6 +279,19 @@ body{padding-bottom:85px}
  <div class="notice">🔵 Umumiy darslar ikkala guruh uchun bir xil vaqtda o‘tiladi.</div>
  <div id="scheduleContent"></div>
 </section>
+
+<section id="news" class="page">
+ <button class="back" onclick="showPage('home')">← Bosh sahifa</button>
+ <h2 class="welcome">📢 Litsey yangiliklari</h2>
+ <p class="subtitle">Litsey hayotidagi so‘nggi xabarlar</p>
+ <button class="news-refresh" type="button" onclick="loadNews()">↻ Yangiliklarni yangilash</button>
+ <div id="newsList" aria-live="polite">
+  <div class="news-card">
+   <p class="news-caption">📰 Yangiliklar yuklanmoqda...</p>
+  </div>
+ </div>
+</section>
+
 <section id="director" class="page">
  <button class="back" onclick="showPage('home')">← Bosh sahifa</button>
 
@@ -330,6 +385,7 @@ body{padding-bottom:85px}
 </div>
 
 <script>
+const API_BASE='https://islamic-lyceum-server.onrender.com';
 const tg=window.Telegram.WebApp;
 tg.ready();
 tg.expand();
@@ -372,6 +428,9 @@ function showPage(id){
 if(id === 'applications'){
  loadApplications();
 }
+ if(id === 'news'){
+  loadNews();
+ }
  if(id === 'admin'){
  loadDirectorAppointments();
 }
@@ -388,6 +447,85 @@ function escapeHTML(value){
  }[char]));
 }
 
+// YANGILIKLARNI SERVERDAN YUKLASH
+async function loadNews(){
+ const list = document.getElementById('newsList');
+ if(!list) return;
+
+ list.innerHTML = '<div class="news-card"><p class="news-caption">⏳ Yangiliklar yuklanmoqda...</p></div>';
+
+ try{
+  const response = await fetch(`${API_BASE}/api/news`, {
+   method:'GET',
+   headers:{'Accept':'application/json'},
+   cache:'no-store'
+  });
+  const result = await response.json();
+
+  if(!response.ok){
+   throw new Error(result.error || 'Yangiliklarni olishda xatolik');
+  }
+
+  const items = Array.isArray(result.news) ? result.news : [];
+  if(items.length === 0){
+   list.innerHTML = '<div class="news-card"><p class="news-caption">📭 Hozircha yangiliklar yo‘q.</p></div>';
+   return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  items.forEach(item => {
+   const card = document.createElement('article');
+   card.className = 'news-card';
+
+   if(item.photo_url){
+    const image = document.createElement('img');
+    image.className = 'news-image';
+    image.src = item.photo_url;
+    image.alt = 'Islamic Lyceum yangiligi';
+    image.loading = 'lazy';
+    image.referrerPolicy = 'no-referrer';
+    image.onerror = () => { image.hidden = true; };
+    card.appendChild(image);
+   }
+
+   const caption = document.createElement('p');
+   caption.className = 'news-caption';
+   caption.textContent = item.caption || '';
+   card.appendChild(caption);
+
+   if(item.created_at){
+    const dateLabel = document.createElement('p');
+    dateLabel.className = 'news-date';
+    const parsedDate = new Date(item.created_at);
+    dateLabel.textContent = Number.isNaN(parsedDate.getTime())
+     ? ''
+     : '📅 ' + new Intl.DateTimeFormat('uz-UZ', {
+        dateStyle:'long', timeStyle:'short', timeZone:'Asia/Tashkent'
+       }).format(parsedDate);
+    card.appendChild(dateLabel);
+   }
+   fragment.appendChild(card);
+  });
+
+  list.replaceChildren(fragment);
+ }catch(error){
+  list.innerHTML = '';
+  const card = document.createElement('div');
+  card.className = 'news-card';
+  const message = document.createElement('p');
+  message.className = 'news-caption';
+  message.textContent = '⚠️ ' + (error.message || 'Yangiliklarni yuklab bo‘lmadi');
+  card.appendChild(message);
+  const retry = document.createElement('button');
+  retry.className = 'news-refresh';
+  retry.type = 'button';
+  retry.textContent = '↻ Qayta urinish';
+  retry.onclick = loadNews;
+  card.appendChild(retry);
+  list.appendChild(card);
+ }
+}
+
 // O'quvchining arizalarini yuklash
 async function loadApplications(){
  const list = document.getElementById('applicationsList');
@@ -402,7 +540,7 @@ async function loadApplications(){
 
  try{
   const response = await fetch(
-   'https://islamic-lyceum-server.onrender.com/api/my-appointments',
+   `${API_BASE}/api/my-appointments`,
    {
     method:'POST',
     headers:{
@@ -457,7 +595,7 @@ async function checkDirectorAccess(){
 
  try{
   const response = await fetch(
-   'https://islamic-lyceum-server.onrender.com/api/director-appointments',
+   `${API_BASE}/api/director-appointments`,
    {
     method: 'POST',
     headers: {
@@ -491,7 +629,7 @@ async function loadDirectorAppointments(){
 
  try{
   const response = await fetch(
-   'https://islamic-lyceum-server.onrender.com/api/director-appointments',
+   `${API_BASE}/api/director-appointments`,
    {
     method: 'POST',
     headers: {
@@ -559,7 +697,7 @@ async function loadDirectorAppointments(){
 async function updateAppointmentStatus(id, status){
  try{
   const response = await fetch(
-   'https://islamic-lyceum-server.onrender.com/api/update-appointment-status',
+   `${API_BASE}/api/update-appointment-status`,
    {
     method: 'POST',
     headers: {
@@ -680,7 +818,7 @@ setInterval(createSnow,250);
  submitButton.textContent = 'Yuborilmoqda...';
 
  try {
-  const response = await fetch('https://islamic-lyceum-server.onrender.com/api/appointment', {
+  const response = await fetch(`${API_BASE}/api/appointment`, {
    method: 'POST',
    headers: {'Content-Type': 'application/json'},
    body: JSON.stringify({
