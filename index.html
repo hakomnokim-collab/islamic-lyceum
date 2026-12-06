@@ -772,6 +772,90 @@ body[data-theme="dark"] .profile-info-copy strong{color:#f0f8ff}
 body[data-theme="dark"] .profile-info-copy small{color:#b9d0e4}
 body[data-theme="dark"] .profile-info-arrow{color:#a9d9fa;text-shadow:none}
 
+
+
+/* LIBRARY + LOST & FOUND MODULES */
+.module-intro{padding:15px 16px;margin:12px 0 15px;border:1px solid rgba(255,255,255,.95);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(220,241,255,.76));box-shadow:0 5px 0 rgba(145,190,220,.38),0 10px 18px rgba(23,79,123,.1),inset 0 1px 2px #fff;color:#355e7d;font-size:12px;line-height:1.6}
+.module-form{padding:17px 15px;margin:14px 0;border:1px solid rgba(255,255,255,.96);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(226,243,255,.9));box-shadow:0 6px 0 rgba(137,188,221,.42),0 13px 22px rgba(22,77,120,.11),inset 0 2px 3px #fff}
+.module-form[hidden]{display:none!important}
+.module-form label{display:block;margin:10px 0 6px;color:#365d7b;font-size:12px;font-weight:800}
+.module-form input[type=text],.module-form textarea,.module-form select{width:100%;min-height:44px;padding:12px;border:1px solid #c9e2f5;border-radius:12px;background:#f8fcff;color:#173f63;font:inherit;font-size:13px;outline:none}
+.module-form textarea{min-height:92px;resize:vertical;line-height:1.5}
+.module-form input[type=file]{width:100%;padding:10px;border:1px dashed #9fc5e2;border-radius:12px;background:rgba(255,255,255,.68);color:#315b79;font-size:12px}
+.module-checkbox{display:flex!important;align-items:flex-start;gap:9px;line-height:1.45;margin:12px 0!important;font-weight:600!important}
+.module-checkbox input{width:18px;height:18px;flex:0 0 18px;margin-top:1px;accent-color:#267caf}
+.module-submit{margin-top:8px;text-align:center}
+.module-actions{display:flex;gap:8px;margin:10px 0 14px}
+.module-filter{flex:1;min-width:0;padding:10px 7px;border:1px solid #d1e7f7;border-radius:13px;background:linear-gradient(145deg,#fff,#e8f5ff);color:#315c7b;font-size:11px;font-weight:800;box-shadow:0 3px 0 #bad8ed,0 6px 10px rgba(21,79,124,.08);cursor:pointer}
+.module-filter.active{color:#fff;background:linear-gradient(145deg,#174b78,#3896ce);border-color:#2b7eb4;box-shadow:0 3px 0 #10385d,0 6px 12px rgba(21,79,124,.16)}
+.module-list{display:grid;gap:13px;margin-top:12px}
+.module-entry{overflow:hidden;padding:15px;border:1px solid rgba(255,255,255,.96);border-radius:21px;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(228,243,255,.85));box-shadow:0 5px 0 rgba(145,190,220,.42),0 12px 20px rgba(22,77,120,.1),inset 0 1px 2px #fff;color:#173f63}
+.module-entry h3{color:#123f65;font-size:15px;line-height:1.4;margin:8px 0}
+.module-entry p{color:#496b86;font-size:12px;line-height:1.55;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.module-entry-photo{display:block;width:100%;max-height:310px;object-fit:contain;background:#e7f3fc;border-radius:14px;margin-bottom:10px;cursor:zoom-in}
+.module-entry-meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.module-pill{display:inline-flex;align-items:center;padding:6px 9px;border-radius:99px;background:#e0f1ff;color:#17517f;font-size:10px;font-weight:900}
+.module-pill.lost{background:#fff0df;color:#93500b}.module-pill.found{background:#ddf8eb;color:#176441}
+.module-contact{display:inline-flex;margin-top:8px;color:#126fae;font-size:12px;font-weight:900;text-decoration:none}
+.module-entry button{margin-top:10px}
+.book-reader-modal{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom);background:rgba(2,12,25,.94);}
+.book-reader-modal[hidden]{display:none!important}
+.book-reader-dialog{width:min(100%,980px);height:min(94dvh,900px);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.18);border-radius:18px;background:#101c2a;box-shadow:0 18px 60px rgba(0,0,0,.5)}
+.book-reader-head{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#f0f8ff;background:linear-gradient(145deg,#1a3b57,#10243a)}
+.book-reader-title{flex:1;min-width:0;font-size:13px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.book-reader-head button,.book-reader-head a{border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 10px;background:#ffffff14;color:#fff;text-decoration:none;font-size:12px;font-weight:800}
+.book-reader-frame{width:100%;height:100%;flex:1;border:0;background:#fff}
+.book-reader-fallback{padding:9px;color:#c9d9e8;font-size:11px;text-align:center}
+body[data-theme="dark"] .module-intro,body[data-theme="dark"] .module-form,body[data-theme="dark"] .module-entry{color:#eaf6ff;background:linear-gradient(145deg,rgba(20,39,59,.95),rgba(10,27,46,.92));border-color:rgba(195,224,246,.2);box-shadow:0 5px 0 rgba(1,10,22,.48),0 13px 23px rgba(0,0,0,.24),inset 0 1px 2px rgba(255,255,255,.1)}
+body[data-theme="dark"] .module-form label,body[data-theme="dark"] .module-entry h3{color:#eff8ff}
+body[data-theme="dark"] .module-form input[type=text],body[data-theme="dark"] .module-form textarea,body[data-theme="dark"] .module-form select{background:#102b44;color:#edf7ff;border-color:#315875}
+body[data-theme="dark"] .module-form input[type=file]{background:#132f49;color:#d6e9f8;border-color:#426b8b}
+body[data-theme="dark"] .module-entry p,body[data-theme="dark"] .module-intro{color:#bdd2e4}
+body[data-theme="dark"] .module-filter{background:linear-gradient(145deg,#233f59,#102a43);color:#dceeff;border-color:rgba(202,230,248,.2);box-shadow:0 3px 0 #071d32,0 6px 10px rgba(0,0,0,.22)}
+body[data-theme="dark"] .module-filter.active{background:linear-gradient(145deg,#267caf,#17486f);color:#fff}
+body[data-theme="dark"] .module-entry-photo{background:#0b2034}
+body[data-theme="dark"] .module-pill{background:#183e5c;color:#cbe8ff}
+body[data-theme="dark"] .module-pill.lost{background:#573a20;color:#ffd7a7}body[data-theme="dark"] .module-pill.found{background:#174733;color:#b9f2d3}
+body[data-theme="light"] .module-entry,body[data-theme="light"] .module-intro,body[data-theme="light"] .module-form{color:#173f63}
+body[data-theme="light"] .module-entry h3{color:#123f65}
+body[data-theme="light"] .module-entry p{color:#496b86}
+body[data-theme="light"] .module-form label{color:#365d7b}
+@media(max-width:360px){.module-actions{gap:5px}.module-filter{font-size:10px;padding:9px 4px}.book-reader-dialog{height:96dvh;border-radius:13px}}
+
+
+/* HOME LIBRARY WIDE TILE — full-width horizontal shortcut */
+.library-home-banner{
+ width:100%;min-height:88px;margin-top:16px;padding:15px 18px;
+ display:flex;align-items:center;gap:15px;text-align:left;
+ border:1px solid rgba(255,255,255,.98);border-radius:22px;
+ background:linear-gradient(115deg,rgba(255,255,255,.97),rgba(224,242,255,.88) 58%,rgba(191,226,250,.9));
+ color:#123f65;cursor:pointer;
+ box-shadow:0 6px 0 rgba(133,183,218,.65),0 14px 24px rgba(18,73,117,.14),inset 0 2px 4px rgba(255,255,255,.98);
+ transition:transform .18s ease,box-shadow .18s ease;
+}
+.library-home-banner:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(133,183,218,.65),0 7px 13px rgba(18,73,117,.12),inset 0 2px 4px rgba(255,255,255,.8)}
+.library-home-icon{
+ width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;
+ border-radius:17px;font-size:29px;
+ background:linear-gradient(145deg,#fff,#cce8fc);
+ border:1px solid rgba(255,255,255,.98);
+ box-shadow:0 4px 0 #a9cde7,0 8px 14px rgba(20,77,120,.15),inset 0 2px 4px #fff;
+}
+.library-home-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.library-home-copy strong{font-size:15px;font-weight:900;letter-spacing:.15px;color:#123f65}
+.library-home-copy small{font-size:11px;line-height:1.4;color:#52748e}
+.library-home-arrow{font-size:34px;line-height:1;color:#397eae;text-shadow:0 2px 0 #fff}
+body[data-theme="dark"] .library-home-banner{
+ color:#eff8ff;border-color:rgba(210,235,251,.2);
+ background:linear-gradient(115deg,rgba(31,59,82,.97),rgba(16,42,66,.95) 58%,rgba(22,67,98,.95));
+ box-shadow:0 6px 0 #071d32,0 14px 25px rgba(0,0,0,.3),inset 0 1px 3px rgba(255,255,255,.13);
+}
+body[data-theme="dark"] .library-home-icon{background:linear-gradient(145deg,#294d6b,#132f49);border-color:rgba(210,235,251,.18);box-shadow:0 4px 0 #071d32,0 8px 14px rgba(0,0,0,.25),inset 0 1px 3px rgba(255,255,255,.14)}
+body[data-theme="dark"] .library-home-copy strong{color:#f0f8ff}
+body[data-theme="dark"] .library-home-copy small{color:#bed5e8}
+body[data-theme="dark"] .library-home-arrow{color:#a9d9fa;text-shadow:none}
+@media(max-width:360px){.library-home-banner{min-height:80px;padding:12px 14px;gap:12px}.library-home-icon{width:48px;height:48px;flex-basis:48px;font-size:26px}.library-home-copy strong{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -807,6 +891,15 @@ body[data-theme="dark"] .profile-info-arrow{color:#a9d9fa;text-shadow:none}
    <p data-i18n="newsCardDesc">Litsey yangiliklari</p>
   </button>
 </div>
+
+ <button class="library-home-banner" type="button" onclick="showPage('library')">
+  <span class="library-home-icon" aria-hidden="true">📚</span>
+  <span class="library-home-copy">
+   <strong data-i18n="libraryCard">Kutubxona</strong>
+   <small data-i18n="libraryCardDesc">Tasdiqlangan PDF kitoblar</small>
+  </span>
+  <span class="library-home-arrow" aria-hidden="true">›</span>
+ </button>
 </main>
 
 <section id="courses" class="page">
@@ -961,7 +1054,51 @@ body[data-theme="dark"] .profile-info-arrow{color:#a9d9fa;text-shadow:none}
  </div>
 </div>
 </section>
- <section id="profile" class="page">
+ 
+
+<section id="library" class="page">
+ <button class="back" onclick="showPage('home')" data-i18n="backHome">← Bosh sahifa</button>
+ <h2 class="welcome" data-i18n="libraryTitle">📚 Kutubxona</h2>
+ <p class="subtitle" data-i18n="librarySubtitle">Direktor tasdiqlagan PDF kitoblar</p>
+ <div class="module-intro" data-i18n="libraryInstructions">Kitob taklif qilish uchun Telegram botga /book yuboring. PDF kitob direktor tekshiruvidan so‘ng kutubxonada ko‘rinadi.</div>
+ <button class="news-refresh" type="button" onclick="loadBooks()" data-i18n="refreshBooks">↻ Kitoblarni yangilash</button>
+ <div id="booksList" class="module-list" aria-live="polite">
+  <div class="module-entry"><p>⏳ Kitoblar yuklanmoqda...</p></div>
+ </div>
+</section>
+
+<section id="lostfound" class="page">
+ <button class="back" onclick="showPage('home')" data-i18n="backHome">← Bosh sahifa</button>
+ <h2 class="welcome" data-i18n="lostFoundTitle">🔎 Lost & Found</h2>
+ <p class="subtitle" data-i18n="lostFoundSubtitle">Yo‘qolgan yoki topilgan buyumlar</p>
+ <div class="module-intro" data-i18n="lostFoundInstructions">Buyumni yo‘qotgan yoki topgan bo‘lsangiz, e’lon joylang. Aloqa ma’lumotingiz faqat ruxsat bersangiz ko‘rsatiladi.</div>
+ <button class="choice" type="button" onclick="toggleLostFoundForm()" data-i18n="lostFoundAdd">＋ E’lon joylash</button>
+ <form id="lostFoundForm" class="module-form" hidden>
+  <label for="lfType" data-i18n="lfTypeLabel">E’lon turi</label>
+  <select id="lfType" name="type" required>
+   <option value="lost" data-i18n="lfLostOption">Yo‘qotdim</option>
+   <option value="found" data-i18n="lfFoundOption">Topdim</option>
+  </select>
+  <label for="lfTitle" data-i18n="lfTitleLabel">Buyum nomi</label>
+  <input id="lfTitle" name="title" type="text" maxlength="100" required data-i18n-placeholder="lfTitlePlaceholder" placeholder="Masalan: qora sumka">
+  <label for="lfLocation" data-i18n="lfLocationLabel">Qayerda?</label>
+  <input id="lfLocation" name="location" type="text" maxlength="160" required data-i18n-placeholder="lfLocationPlaceholder" placeholder="Masalan: 2-qavat, 204-xona">
+  <label for="lfDescription" data-i18n="lfDescriptionLabel">Batafsil ma’lumot</label>
+  <textarea id="lfDescription" name="description" maxlength="1000" required data-i18n-placeholder="lfDescriptionPlaceholder" placeholder="Buyumning rangi, belgisi yoki boshqa tafsilotlar"></textarea>
+  <label for="lfPhoto" data-i18n="lfPhotoLabel">Rasm (ixtiyoriy, 5 MB gacha)</label>
+  <input id="lfPhoto" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+  <label class="module-checkbox"><input id="lfShowContact" name="show_contact" type="checkbox" value="1"><span data-i18n="lfContactConsent">Telegram username’im e’londa ko‘rinsin, boshqalar men bilan bog‘lana olsin.</span></label>
+  <button class="choice module-submit" type="submit" data-i18n="lfSubmit">📩 E’lonni yuborish</button>
+ </form>
+ <div class="module-actions" role="group" aria-label="Lost and Found filter">
+  <button type="button" class="module-filter active" id="lfFilterAll" onclick="loadLostFound('all')" data-i18n="lfAll">Barchasi</button>
+  <button type="button" class="module-filter" id="lfFilterLost" onclick="loadLostFound('lost')" data-i18n="lfLost">Yo‘qotdim</button>
+  <button type="button" class="module-filter" id="lfFilterFound" onclick="loadLostFound('found')" data-i18n="lfFound">Topdim</button>
+ </div>
+ <div id="lostFoundList" class="module-list" aria-live="polite"></div>
+</section>
+
+<section id="profile" class="page">
  <button class="back" onclick="showPage('home')" data-i18n="backHome">← Bosh sahifa</button>
  <h2 class="welcome" data-i18n="profileTitle">👤 Profil</h2>
  <p class="subtitle" data-i18n="profileSubtitle">Shaxsiy ma’lumotlar va sozlamalar</p>
@@ -990,6 +1127,14 @@ body[data-theme="dark"] .profile-info-arrow{color:#a9d9fa;text-shadow:none}
    <span class="theme-switch"><span class="theme-switch-knob"></span></span>
   </button>
  </div>
+ <button type="button" class="profile-info-link" onclick="showPage('lostfound')">
+  <span class="profile-info-icon">🔎</span>
+  <span class="profile-info-copy">
+   <strong data-i18n="profileLostFound">Lost & Found</strong>
+   <small data-i18n="profileLostFoundDesc">Yo‘qolgan va topilgan buyumlar</small>
+  </span>
+  <span class="profile-info-arrow" aria-hidden="true">›</span>
+ </button>
  <button type="button" class="profile-info-link" onclick="showPage('info')">
   <span class="profile-info-icon">ℹ️</span>
   <span class="profile-info-copy">
@@ -1057,6 +1202,20 @@ body[data-theme="dark"] .profile-info-arrow{color:#a9d9fa;text-shadow:none}
  </div>
 </div>
 
+
+
+<div id="bookReaderModal" class="book-reader-modal" hidden aria-hidden="true">
+ <div class="book-reader-dialog" role="dialog" aria-modal="true" aria-label="PDF kitob o‘quvchi">
+  <div class="book-reader-head">
+   <span id="bookReaderTitle" class="book-reader-title">Kitob</span>
+   <a id="bookReaderOpen" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openPdf">Alohida ochish</a>
+   <button type="button" onclick="closeBookReader()" aria-label="Yopish">×</button>
+  </div>
+  <iframe id="bookReaderFrame" class="book-reader-frame" title="PDF kitob"></iframe>
+  <p class="book-reader-fallback" data-i18n="pdfFallback">PDF ko‘rinmasa, “Alohida ochish” tugmasini bosing.</p>
+ </div>
+</div>
+
 <script>
 const API_BASE='https://islamic-lyceum-server.onrender.com';
 const tg=window.Telegram.WebApp;
@@ -1082,7 +1241,7 @@ if (telegramUser) {
 const translations = {
  uz: {
   greeting:'Assalomu alaykum! 👋',homeWelcome:'Litsey portaliga xush kelibsiz. Kerakli bo‘limni tanlang.',mainSections:'Asosiy bo‘limlar',
-  scheduleCard:'Dars jadvali',scheduleCardDesc:'Guruhlar va haftalik darslar',directorCard:'Direktor qabuli',directorCardDesc:'Qabul uchun sana tanlash',aboutCard:'Litsey haqida',aboutCardDesc:'Tarix, ta’lim yo‘nalishlari va aloqa',newsCard:'Yangiliklar',newsCardDesc:'Litsey yangiliklari',
+  scheduleCard:'Dars jadvali',scheduleCardDesc:'Guruhlar va haftalik darslar',directorCard:'Direktor qabuli',directorCardDesc:'Qabul uchun sana tanlash',aboutCard:'Litsey haqida',aboutCardDesc:'Tarix, ta’lim yo‘nalishlari va aloqa',newsCard:'Yangiliklar',newsCardDesc:'Litsey yangiliklari',libraryCard:'Kutubxona',libraryCardDesc:'Tasdiqlangan PDF kitoblar',lostFoundCard:'Lost & Found',lostFoundCardDesc:'Yo‘qolgan va topilgan buyumlar',profileLibrary:'Kutubxona',profileLibraryDesc:'Tasdiqlangan PDF kitoblarni o‘qish',profileLostFound:'Lost & Found',profileLostFoundDesc:'Yo‘qolgan va topilgan buyumlar',libraryTitle:'📚 Kutubxona',librarySubtitle:'Direktor tasdiqlagan PDF kitoblar',libraryInstructions:'Kitob taklif qilish uchun Telegram botga /book yuboring. PDF kitob direktor tekshiruvidan so‘ng kutubxonada ko‘rinadi.',refreshBooks:'↻ Kitoblarni yangilash',booksLoading:'⏳ Kitoblar yuklanmoqda...',booksEmpty:'📭 Hozircha tasdiqlangan kitoblar yo‘q.',bookAuthor:'Muallif',bookRead:'📖 O‘qish',bookNoAuthor:'Muallif ko‘rsatilmagan',openPdf:'Alohida ochish',pdfFallback:'PDF ko‘rinmasa, “Alohida ochish” tugmasini bosing.',lostFoundTitle:'🔎 Lost & Found',lostFoundSubtitle:'Yo‘qolgan yoki topilgan buyumlar',lostFoundInstructions:'Buyumni yo‘qotgan yoki topgan bo‘lsangiz, e’lon joylang. Aloqa ma’lumotingiz faqat ruxsat bersangiz ko‘rsatiladi.',lostFoundAdd:'＋ E’lon joylash',lfTypeLabel:'E’lon turi',lfLostOption:'Yo‘qotdim',lfFoundOption:'Topdim',lfTitleLabel:'Buyum nomi',lfTitlePlaceholder:'Masalan: qora sumka',lfLocationLabel:'Qayerda?',lfLocationPlaceholder:'Masalan: 2-qavat, 204-xona',lfDescriptionLabel:'Batafsil ma’lumot',lfDescriptionPlaceholder:'Buyumning rangi, belgisi yoki boshqa tafsilotlar',lfPhotoLabel:'Rasm (ixtiyoriy, 5 MB gacha)',lfContactConsent:'Telegram username’im e’londa ko‘rinsin, boshqalar men bilan bog‘lana olsin.',lfSubmit:'📩 E’lonni yuborish',lfAll:'Barchasi',lfLost:'Yo‘qotdim',lfFound:'Topdim',lfEmpty:'📭 Hozircha e’lonlar yo‘q.',lfLoading:'⏳ E’lonlar yuklanmoqda...',lfContact:'Telegram orqali bog‘lanish',lfLostBadge:'YO‘QOTDIM',lfFoundBadge:'TOPDIM',lfDate:'Joylangan vaqt',lfSubmitSuccess:'E’lon yuborildi!',lfNoUsername:'Telegram username’ingiz yo‘q. Aloqa ma’lumoti ko‘rsatilmaydi.',
   infoCard:'Ma’lumotlar',infoCardDesc:'Ilova va loyiha jamoasi haqida',infoTitle:'ℹ️ Ma’lumotlar',infoSubtitle:'Ilova va loyiha jamoasi haqida',infoDescription:'Litsey o‘quvchilari uchun dars jadvali, murojaatlar, yangiliklar va foydali xizmatlarni bir joyda jamlovchi platforma.',teamTitle:'👥 Loyiha jamoasi',ceoRole:'Asoschi / CEO',contactCeo:'CEO bilan Telegram orqali bog‘lanish',
   scheduleTitle:'📚 Dars jadvali',chooseCourse:'Kursni tanlang',secondCourse:'2-kurs →',groupTitle:'2-kurs — 25-4',chooseGroup:'Guruhni tanlang',groupOne:'1-guruh',groupTwo:'2-guruh',weeklySchedule:'Haftalik dars jadvali',scheduleNotice:'🔵 Umumiy darslar ikkala guruh uchun bir xil vaqtda o‘tiladi.',
   aboutTitle:'🏛️ Litsey haqida',aboutSubtitle:'O‘zbekiston xalqaro islomshunoslik akademiyasi akademik litseyi',aboutHeroTitle:'Bilim, ma’rifat va kelajak sari',historyTitle:'📜 Tashkil topishi va tarixi',educationTitle:'📚 Ta’lim yo‘nalishlari',contactsTitle:'📍 Manzil va aloqa',
@@ -1093,7 +1252,7 @@ const translations = {
  },
  ru: {
   greeting:'Здравствуйте! 👋',homeWelcome:'Добро пожаловать в портал лицея. Выберите нужный раздел.',mainSections:'Основные разделы',
-  scheduleCard:'Расписание',scheduleCardDesc:'Группы и расписание занятий',directorCard:'Приём директора',directorCardDesc:'Выбор даты приёма',aboutCard:'О лицее',aboutCardDesc:'История, направления обучения и контакты',newsCard:'Новости',newsCardDesc:'Новости лицея',
+  scheduleCard:'Расписание',scheduleCardDesc:'Группы и расписание занятий',directorCard:'Приём директора',directorCardDesc:'Выбор даты приёма',aboutCard:'О лицее',aboutCardDesc:'История, направления обучения и контакты',newsCard:'Новости',newsCardDesc:'Новости лицея',libraryCard:'Библиотека',libraryCardDesc:'PDF-книги после проверки',lostFoundCard:'Потеряно / Найдено',lostFoundCardDesc:'Потерянные и найденные вещи',profileLibrary:'Библиотека',profileLibraryDesc:'Читать одобренные PDF-книги',profileLostFound:'Потеряно / Найдено',profileLostFoundDesc:'Потерянные и найденные вещи',libraryTitle:'📚 Библиотека',librarySubtitle:'PDF-книги, одобренные директором',libraryInstructions:'Чтобы предложить книгу, отправьте боту Telegram команду /book. PDF появится в библиотеке после проверки директором.',refreshBooks:'↻ Обновить книги',booksLoading:'⏳ Загрузка книг...',booksEmpty:'📭 Пока нет одобренных книг.',bookAuthor:'Автор',bookRead:'📖 Читать',bookNoAuthor:'Автор не указан',openPdf:'Открыть отдельно',pdfFallback:'Если PDF не отображается, нажмите «Открыть отдельно».',lostFoundTitle:'🔎 Потеряно / Найдено',lostFoundSubtitle:'Потерянные и найденные вещи',lostFoundInstructions:'Если вы потеряли или нашли вещь, создайте объявление. Контакт будет показан только с вашего разрешения.',lostFoundAdd:'＋ Создать объявление',lfTypeLabel:'Тип объявления',lfLostOption:'Потерял(а)',lfFoundOption:'Нашёл(ла)',lfTitleLabel:'Название вещи',lfTitlePlaceholder:'Например: чёрная сумка',lfLocationLabel:'Где?',lfLocationPlaceholder:'Например: 2-й этаж, кабинет 204',lfDescriptionLabel:'Подробности',lfDescriptionPlaceholder:'Цвет, особенности и другие детали',lfPhotoLabel:'Фото (необязательно, до 5 МБ)',lfContactConsent:'Показывать мой Telegram username, чтобы со мной могли связаться.',lfSubmit:'📩 Отправить объявление',lfAll:'Все',lfLost:'Потеряно',lfFound:'Найдено',lfEmpty:'📭 Объявлений пока нет.',lfLoading:'⏳ Загрузка объявлений...',lfContact:'Связаться в Telegram',lfLostBadge:'ПОТЕРЯНО',lfFoundBadge:'НАЙДЕНО',lfDate:'Опубликовано',lfSubmitSuccess:'Объявление отправлено!',lfNoUsername:'У вас нет Telegram username. Контакт не будет показан.',
   infoCard:'Информация',infoCardDesc:'О приложении и команде проекта',infoTitle:'ℹ️ Информация',infoSubtitle:'О приложении и команде проекта',infoDescription:'Платформа для учащихся лицея: расписание, обращения, новости и полезные сервисы в одном месте.',teamTitle:'👥 Команда проекта',ceoRole:'Основатель / CEO',contactCeo:'Связаться с CEO в Telegram',
   scheduleTitle:'📚 Расписание',chooseCourse:'Выберите курс',secondCourse:'2-й курс →',groupTitle:'2-й курс — 25-4',chooseGroup:'Выберите группу',groupOne:'1-я группа',groupTwo:'2-я группа',weeklySchedule:'Расписание на неделю',scheduleNotice:'🔵 Общие занятия для обеих групп проходят в одно и то же время.',
   aboutTitle:'🏛️ О лицее',aboutSubtitle:'Академический лицей Международной исламской академии Узбекистана',aboutHeroTitle:'К знаниям, просвещению и будущему',historyTitle:'📜 Создание и история',educationTitle:'📚 Направления обучения',contactsTitle:'📍 Адрес и контакты',
@@ -1129,6 +1288,9 @@ function setLanguage(language) {
  currentLanguage=language;
  try { localStorage.setItem('il_language', language); } catch (storageError) {}
  applyLanguage();
+ const activePage = document.querySelector('.page.active');
+ if(activePage?.id === 'library') loadBooks();
+ if(activePage?.id === 'lostfound') loadLostFound(currentLostFoundFilter);
 }
 function applyTheme() {
  document.body.dataset.theme=currentTheme;
@@ -1164,6 +1326,12 @@ if(id === 'applications'){
 }
  if(id === 'news'){
   loadNews();
+ }
+ if(id === 'library'){
+  loadBooks();
+ }
+ if(id === 'lostfound'){
+  loadLostFound(currentLostFoundFilter || 'all');
  }
  if(id === 'admin'){
  loadDirectorAppointments();
@@ -1213,7 +1381,7 @@ document.addEventListener('click', event => {
  if(modal && event.target === modal) closeNewsImage();
 });
 document.addEventListener('keydown', event => {
- if(event.key === 'Escape') closeNewsImage();
+ if(event.key === 'Escape'){ closeNewsImage(); closeBookReader(); }
 });
 
 // YANGILIKLARNI SERVERDAN YUKLASH
@@ -1301,6 +1469,185 @@ async function loadNews(){
   card.appendChild(retry);
   list.appendChild(card);
  }
+}
+
+
+// ------------------------------------------------------------------
+// KUTUBXONA: faqat direktor tasdiqlagan PDF kitoblar ko'rsatiladi.
+// ------------------------------------------------------------------
+async function loadBooks(){
+ const list = document.getElementById('booksList');
+ if(!list) return;
+ list.innerHTML = `<div class="module-entry"><p>${escapeHTML(translations[currentLanguage].booksLoading)}</p></div>`;
+ try{
+  const response = await fetch(`${API_BASE}/api/books`, {method:'GET', headers:{'Accept':'application/json'}, cache:'no-store'});
+  const result = await response.json();
+  if(!response.ok) throw new Error(result.error || 'Kitoblarni yuklashda xatolik');
+  const books = Array.isArray(result.books) ? result.books : [];
+  if(!books.length){
+   list.innerHTML = `<div class="module-entry"><p>${escapeHTML(translations[currentLanguage].booksEmpty)}</p></div>`;
+   return;
+  }
+  const fragment = document.createDocumentFragment();
+  books.forEach(book => {
+   const card = document.createElement('article');
+   card.className = 'module-entry';
+   const badge = document.createElement('span');
+   badge.className = 'module-pill found';
+   badge.textContent = 'PDF';
+   const title = document.createElement('h3');
+   title.textContent = book.title || 'Nomsiz kitob';
+   const author = document.createElement('p');
+   author.textContent = `${translations[currentLanguage].bookAuthor}: ${book.author || translations[currentLanguage].bookNoAuthor}`;
+   const description = document.createElement('p');
+   description.textContent = book.description || '';
+   const size = document.createElement('p');
+   size.textContent = book.file_size ? `${(Number(book.file_size) / (1024*1024)).toFixed(1)} MB` : 'PDF';
+   const read = document.createElement('button');
+   read.type = 'button';
+   read.className = 'choice';
+   read.textContent = translations[currentLanguage].bookRead;
+   read.addEventListener('click', () => openBook(Number(book.id), book.title || 'Kitob'));
+   card.append(badge, title, author);
+   if(description.textContent) card.appendChild(description);
+   card.append(size, read);
+   fragment.appendChild(card);
+  });
+  list.replaceChildren(fragment);
+ }catch(error){
+  list.innerHTML = '';
+  const card = document.createElement('div'); card.className='module-entry';
+  const message=document.createElement('p'); message.textContent='⚠️ ' + (error.message || 'Kitoblarni yuklab bo‘lmadi');
+  const retry=document.createElement('button'); retry.type='button'; retry.className='choice'; retry.textContent=currentLanguage==='ru'?'↻ Повторить':'↻ Qayta urinish'; retry.onclick=loadBooks;
+  card.append(message,retry); list.appendChild(card);
+ }
+}
+
+function openBook(bookId, title){
+ const modal=document.getElementById('bookReaderModal');
+ const frame=document.getElementById('bookReaderFrame');
+ const openLink=document.getElementById('bookReaderOpen');
+ if(!modal || !frame || !openLink) return;
+ const fileUrl=`${API_BASE}/api/books/${encodeURIComponent(bookId)}/file`;
+ document.getElementById('bookReaderTitle').textContent=title;
+ frame.src=fileUrl;
+ openLink.href=fileUrl;
+ modal.hidden=false;
+ modal.setAttribute('aria-hidden','false');
+ document.body.classList.add('news-modal-open');
+}
+function closeBookReader(){
+ const modal=document.getElementById('bookReaderModal');
+ const frame=document.getElementById('bookReaderFrame');
+ if(!modal) return;
+ modal.hidden=true;
+ modal.setAttribute('aria-hidden','true');
+ if(frame) frame.removeAttribute('src');
+ document.body.classList.remove('news-modal-open');
+}
+document.addEventListener('click', event => {
+ const modal=document.getElementById('bookReaderModal');
+ if(modal && event.target===modal) closeBookReader();
+});
+
+// ------------------------------------------------------------------
+// LOST & FOUND: e'lonlar, filtrlar va ixtiyoriy rasm.
+// ------------------------------------------------------------------
+let currentLostFoundFilter = 'all';
+function toggleLostFoundForm(){
+ const form=document.getElementById('lostFoundForm');
+ if(form) form.hidden=!form.hidden;
+}
+function setLostFoundFilterButtons(filter){
+ document.getElementById('lfFilterAll')?.classList.toggle('active',filter==='all');
+ document.getElementById('lfFilterLost')?.classList.toggle('active',filter==='lost');
+ document.getElementById('lfFilterFound')?.classList.toggle('active',filter==='found');
+}
+async function loadLostFound(filter='all'){
+ currentLostFoundFilter=['all','lost','found'].includes(filter)?filter:'all';
+ setLostFoundFilterButtons(currentLostFoundFilter);
+ const list=document.getElementById('lostFoundList');
+ if(!list) return;
+ const dict=translations[currentLanguage];
+ list.innerHTML=`<div class="module-entry"><p>${escapeHTML(dict.lfLoading)}</p></div>`;
+ try{
+  const response=await fetch(`${API_BASE}/api/lost-found?type=${encodeURIComponent(currentLostFoundFilter)}`,{method:'GET',headers:{'Accept':'application/json'},cache:'no-store'});
+  const result=await response.json();
+  if(!response.ok) throw new Error(result.error || 'E’lonlarni yuklashda xatolik');
+  const items=Array.isArray(result.items)?result.items:[];
+  if(!items.length){
+   list.innerHTML=`<div class="module-entry"><p>${escapeHTML(dict.lfEmpty)}</p></div>`;
+   return;
+  }
+  const fragment=document.createDocumentFragment();
+  items.forEach(item=>{
+   const card=document.createElement('article'); card.className='module-entry';
+   const badge=document.createElement('span');
+   badge.className='module-pill '+(item.type==='found'?'found':'lost');
+   badge.textContent=item.type==='found'?dict.lfFoundBadge:dict.lfLostBadge;
+   card.appendChild(badge);
+   if(item.photo_url){
+    const image=document.createElement('img');
+    image.className='module-entry-photo'; image.src=item.photo_url; image.alt=item.title || 'Buyum rasmi'; image.loading='lazy';
+    image.addEventListener('click',()=>openNewsImage(item.photo_url, `${item.title || ''}\n${item.description || ''}`));
+    card.appendChild(image);
+   }
+   const title=document.createElement('h3'); title.textContent=item.title || '';
+   const description=document.createElement('p'); description.textContent=item.description || '';
+   const location=document.createElement('p'); location.textContent=`📍 ${item.location || ''}`;
+   card.append(title,description,location);
+   if(item.created_at){
+    const dateLabel=document.createElement('p');
+    const dateValue=new Date(item.created_at);
+    dateLabel.className='news-date';
+    dateLabel.textContent=Number.isNaN(dateValue.getTime())?'':`🕒 ${new Intl.DateTimeFormat(currentLanguage==='ru'?'ru-RU':'uz-UZ',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Tashkent'}).format(dateValue)}`;
+    card.appendChild(dateLabel);
+   }
+   if(item.contact_username && /^[A-Za-z0-9_]{5,32}$/.test(item.contact_username)){
+    const contact=document.createElement('a');
+    contact.className='module-contact'; contact.href=`https://t.me/${encodeURIComponent(item.contact_username)}`;
+    contact.target='_blank'; contact.rel='noopener noreferrer'; contact.textContent=`✉️ ${dict.lfContact}: @${item.contact_username}`;
+    card.appendChild(contact);
+   }
+   fragment.appendChild(card);
+  });
+  list.replaceChildren(fragment);
+ }catch(error){
+  list.innerHTML=''; const card=document.createElement('div'); card.className='module-entry';
+  const message=document.createElement('p'); message.textContent='⚠️ '+(error.message||'E’lonlarni yuklab bo‘lmadi');
+  const retry=document.createElement('button'); retry.type='button'; retry.className='choice'; retry.textContent=currentLanguage==='ru'?'↻ Повторить':'↻ Qayta urinish'; retry.onclick=()=>loadLostFound(currentLostFoundFilter);
+  card.append(message,retry); list.appendChild(card);
+ }
+}
+
+const lostFoundForm=document.getElementById('lostFoundForm');
+if(lostFoundForm){
+ lostFoundForm.addEventListener('submit',async function(event){
+  event.preventDefault();
+  if(!tg.initData){
+   const msg=currentLanguage==='ru'?'Откройте приложение через Telegram, чтобы отправить объявление.':'E’lon yuborish uchun Mini App’ni Telegram ichidan oching.';
+   if(tg.showAlert) tg.showAlert(msg); else alert(msg);
+   return;
+  }
+  const submit=this.querySelector('button[type="submit"]');
+  const originalText=submit.textContent;
+  submit.disabled=true; submit.textContent=currentLanguage==='ru'?'Отправка...':'Yuborilmoqda...';
+  const formData=new FormData(this);
+  formData.set('initData',tg.initData);
+  formData.set('show_contact',document.getElementById('lfShowContact').checked?'1':'0');
+  try{
+   const response=await fetch(`${API_BASE}/api/lost-found`,{method:'POST',body:formData});
+   const result=await response.json();
+   if(!response.ok) throw new Error(result.error || 'E’lon yuborilmadi');
+   if(tg.showAlert) tg.showAlert(translations[currentLanguage].lfSubmitSuccess); else alert(translations[currentLanguage].lfSubmitSuccess);
+   this.reset(); this.hidden=true;
+   await loadLostFound('all');
+  }catch(error){
+   if(tg.showAlert) tg.showAlert('⚠️ '+error.message); else alert(error.message);
+  }finally{
+   submit.disabled=false; submit.textContent=originalText;
+  }
+ });
 }
 
 // O'quvchining arizalarini yuklash
