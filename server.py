@@ -100,6 +100,32 @@ def check_telegram_data(init_data):
         if not user_json or not auth_date_value:
             return None
 
+        check_string = "\n".join(
+            f"{key}={value}" for key, value in sorted(data.items())
+        )
+        secret_key = hmac.new(
+            b"WebAppData", TOKEN.encode("utf-8"), hashlib.sha256
+        ).digest()
+        calculated_hash = hmac.new(
+            secret_key, check_string.encode("utf-8"), hashlib.sha256
+        ).hexdigest()
+
+        if not hmac.compare_digest(calculated_hash, received_hash):
+            return None
+
+        auth_date = int(auth_date_value)
+        age_seconds = time.time() - auth_date
+        if age_seconds < -60 or age_seconds > 86400:
+            return None
+
+        user = json.loads(user_json)
+        if not isinstance(user, dict) or "id" not in user:
+            return None
+        return user
+    except (ValueError, TypeError, KeyError, json.JSONDecodeError):
+        return None
+    except Exception:
+        app.logger.exception("Telegram initData tekshiruvida xatolik")
         return None
 
 
@@ -175,7 +201,28 @@ def appointment():
         app.logger.exception("Guruhga xabar yuborilmadi")
         return jsonify(
             {
-            user = check_telegram_data(data.get("initData", ""))
+                "success": True,
+                "id": appointment_id,
+                "message": "Ariza saqlandi, lekin guruhga xabar yuborilmadi.",
+            }
+        ), 201
+
+    return jsonify(
+        {
+            "success": True,
+            "id": appointment_id,
+            "message": "Arizangiz muvaffaqiyatli saqlandi!",
+        }
+    ), 201
+
+
+@app.route("/api/my-appointments", methods=["POST", "OPTIONS"])
+def my_appointments():
+    if request.method == "OPTIONS":
+        return "", 204
+
+    data = request.get_json(silent=True) or {}
+    user = check_telegram_data(data.get("initData", ""))
     if not user:
         return jsonify({"error": "Telegram tekshiruvi amalga oshmadi"}), 403
 
@@ -253,6 +300,7 @@ def director_appointments():
     except Exception:
         app.logger.exception("Direktor arizalarini olishda xatolik")
         return jsonify({"error": "Server xatoligi"}), 500
+
 
 @app.route("/api/update-appointment-status", methods=["POST", "OPTIONS"])
 def update_appointment_status():
