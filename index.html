@@ -680,6 +680,21 @@ body[data-theme="dark"] .profile-option,body[data-theme="dark"] .profile-theme-b
 body[data-theme="dark"] .profile-option.active{color:white;background:linear-gradient(145deg,#267caf,#17486f);box-shadow:0 4px 0 #071d32,0 8px 14px rgba(0,0,0,.25)}body[data-theme="dark"] .theme-switch{background:linear-gradient(145deg,#071b30,#315878)}body[data-theme="dark"] .theme-switch-knob{transform:translateX(21px);background:linear-gradient(145deg,#f7dc91,#e4a73d)}
 @media(max-width:380px){.profile-identity{padding:14px;gap:12px}.profile-avatar-wrap{width:66px;height:66px;flex-basis:66px}.profile-options{gap:7px}.profile-option{font-size:11px}}
 
+
+/* PROJECT INFORMATION / CEO CARD */
+.info-hero{margin-bottom:20px}
+.info-team-card{padding:17px}
+.team-member{display:flex;flex-direction:column;gap:8px;padding:4px 2px 16px}
+.team-role{font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:#5783a5}
+.team-person{display:flex;flex-direction:column;gap:6px}
+.team-person strong{font-size:17px;line-height:1.35;color:#173f63}
+.team-person a{width:max-content;max-width:100%;color:#1679b9;font-size:13px;font-weight:800;text-decoration:none}
+.team-person a:active{opacity:.72}
+.info-contact{margin-top:4px;text-decoration:none}
+body[data-theme="dark"] .team-role{color:#9cc5e4}
+body[data-theme="dark"] .team-person strong{color:#eff8ff}
+body[data-theme="dark"] .team-person a{color:#77c8ff}
+
 </style>
 </head>
 <body>
@@ -713,6 +728,10 @@ body[data-theme="dark"] .profile-option.active{color:white;background:linear-gra
   <button class="card" onclick="showPage('news')">
    <span class="icon">📢</span><h3 data-i18n="newsCard">Yangiliklar</h3>
    <p data-i18n="newsCardDesc">Litsey yangiliklari</p>
+  </button>
+  <button class="card" onclick="showPage('info')">
+   <span class="icon">ℹ️</span><h3 data-i18n="infoCard">Ma’lumotlar</h3>
+   <p data-i18n="infoCardDesc">Ilova va loyiha jamoasi haqida</p>
   </button>
 </div>
 </main>
@@ -796,6 +815,34 @@ body[data-theme="dark"] .profile-option.active{color:white;background:linear-gra
  </div>
 </section>
 
+
+<section id="info" class="page">
+ <button class="back" onclick="showPage('home')" data-i18n="backHome">← Bosh sahifa</button>
+ <h2 class="welcome" data-i18n="infoTitle">ℹ️ Ma’lumotlar</h2>
+ <p class="subtitle" data-i18n="infoSubtitle">Ilova va loyiha jamoasi haqida</p>
+
+ <div class="about-hero info-hero">
+  <div class="about-hero-mark">❄️</div>
+  <h3>Islamic Lyceum Student Portal</h3>
+  <p data-i18n="infoDescription">Litsey o‘quvchilari uchun dars jadvali, murojaatlar, yangiliklar va foydali xizmatlarni bir joyda jamlovchi platforma.</p>
+  <span class="about-label">VERSION 1.0</span>
+ </div>
+
+ <h3 class="about-section-title" data-i18n="teamTitle">👥 Loyiha jamoasi</h3>
+ <div class="about-card info-team-card">
+  <div class="team-member">
+   <div class="team-role" data-i18n="ceoRole">Asoschi / CEO</div>
+   <div class="team-person">
+    <strong>Rahimjonov Muhammadsaid</strong>
+    <a href="https://t.me/mevlan" target="_blank" rel="noopener noreferrer">@mevlan</a>
+   </div>
+  </div>
+  <a class="about-contact info-contact" href="https://t.me/mevlan" target="_blank" rel="noopener noreferrer">
+   <span class="about-contact-icon">✉️</span>
+   <span><b data-i18n="contactCeo">CEO bilan Telegram orqali bog‘lanish</b><br>@mevlan</span>
+  </a>
+ </div>
+</section>
 
 <section id="news" class="page">
  <button class="back" onclick="showPage('home')" data-i18n="backHome">← Bosh sahifa</button>
@@ -955,6 +1002,7 @@ const translations = {
  uz: {
   greeting:'Assalomu alaykum! 👋',homeWelcome:'Litsey portaliga xush kelibsiz. Kerakli bo‘limni tanlang.',mainSections:'Asosiy bo‘limlar',
   scheduleCard:'Dars jadvali',scheduleCardDesc:'Guruhlar va haftalik darslar',directorCard:'Direktor qabuli',directorCardDesc:'Qabul uchun sana tanlash',aboutCard:'Litsey haqida',aboutCardDesc:'Tarix, ta’lim yo‘nalishlari va aloqa',newsCard:'Yangiliklar',newsCardDesc:'Litsey yangiliklari',
+  infoCard:'Ma’lumotlar',infoCardDesc:'Ilova va loyiha jamoasi haqida',infoTitle:'ℹ️ Ma’lumotlar',infoSubtitle:'Ilova va loyiha jamoasi haqida',infoDescription:'Litsey o‘quvchilari uchun dars jadvali, murojaatlar, yangiliklar va foydali xizmatlarni bir joyda jamlovchi platforma.',teamTitle:'👥 Loyiha jamoasi',ceoRole:'Asoschi / CEO',contactCeo:'CEO bilan Telegram orqali bog‘lanish',
   scheduleTitle:'📚 Dars jadvali',chooseCourse:'Kursni tanlang',secondCourse:'2-kurs →',groupTitle:'2-kurs — 25-4',chooseGroup:'Guruhni tanlang',groupOne:'1-guruh',groupTwo:'2-guruh',weeklySchedule:'Haftalik dars jadvali',scheduleNotice:'🔵 Umumiy darslar ikkala guruh uchun bir xil vaqtda o‘tiladi.',
   aboutTitle:'🏛️ Litsey haqida',aboutSubtitle:'O‘zbekiston xalqaro islomshunoslik akademiyasi akademik litseyi',aboutHeroTitle:'Bilim, ma’rifat va kelajak sari',historyTitle:'📜 Tashkil topishi va tarixi',educationTitle:'📚 Ta’lim yo‘nalishlari',contactsTitle:'📍 Manzil va aloqa',
   newsTitle:'📢 Litsey yangiliklari',newsSubtitle:'Litsey hayotidagi so‘nggi xabarlar',refreshNews:'↻ Yangiliklarni yangilash',directorTitle:'📅 Direktor qabuli',directorSubtitle:'Qabul uchun ariza yuborish',
@@ -965,6 +1013,7 @@ const translations = {
  ru: {
   greeting:'Здравствуйте! 👋',homeWelcome:'Добро пожаловать в портал лицея. Выберите нужный раздел.',mainSections:'Основные разделы',
   scheduleCard:'Расписание',scheduleCardDesc:'Группы и расписание занятий',directorCard:'Приём директора',directorCardDesc:'Выбор даты приёма',aboutCard:'О лицее',aboutCardDesc:'История, направления обучения и контакты',newsCard:'Новости',newsCardDesc:'Новости лицея',
+  infoCard:'Информация',infoCardDesc:'О приложении и команде проекта',infoTitle:'ℹ️ Информация',infoSubtitle:'О приложении и команде проекта',infoDescription:'Платформа для учащихся лицея: расписание, обращения, новости и полезные сервисы в одном месте.',teamTitle:'👥 Команда проекта',ceoRole:'Основатель / CEO',contactCeo:'Связаться с CEO в Telegram',
   scheduleTitle:'📚 Расписание',chooseCourse:'Выберите курс',secondCourse:'2-й курс →',groupTitle:'2-й курс — 25-4',chooseGroup:'Выберите группу',groupOne:'1-я группа',groupTwo:'2-я группа',weeklySchedule:'Расписание на неделю',scheduleNotice:'🔵 Общие занятия для обеих групп проходят в одно и то же время.',
   aboutTitle:'🏛️ О лицее',aboutSubtitle:'Академический лицей Международной исламской академии Узбекистана',aboutHeroTitle:'К знаниям, просвещению и будущему',historyTitle:'📜 Создание и история',educationTitle:'📚 Направления обучения',contactsTitle:'📍 Адрес и контакты',
   newsTitle:'📢 Новости лицея',newsSubtitle:'Последние новости из жизни лицея',refreshNews:'↻ Обновить новости',directorTitle:'📅 Приём директора',directorSubtitle:'Подать заявку на приём',
