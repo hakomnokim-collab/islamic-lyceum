@@ -641,6 +641,45 @@ button.card:active{transform:translateY(4px) scale(.985);box-shadow:0 2px 0 rgba
  .snow{display:none!important}
 }
 
+
+/* WINTER BACKGROUND PHOTO + PROFILE SETTINGS */
+html,body{min-height:100%}
+body{
+ background-image:linear-gradient(180deg,rgba(225,241,252,.58),rgba(230,243,253,.70)),url("./winter-background.jpg");
+ background-position:center top;background-size:cover;background-attachment:fixed;background-repeat:no-repeat;
+}
+body::before{opacity:.42;background:radial-gradient(circle at 14% 18%,rgba(255,255,255,.95) 0 1px,transparent 2px),radial-gradient(circle at 78% 45%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 38% 82%,rgba(180,225,255,.60) 0 1px,transparent 2px);background-size:71px 83px,121px 127px,163px 151px}
+body[data-theme="dark"]{color:#e9f5ff;background-image:linear-gradient(180deg,rgba(2,13,29,.62),rgba(3,17,38,.78)),url("./winter-background.jpg")}
+body[data-theme="dark"] .welcome,body[data-theme="dark"] .section-title,body[data-theme="dark"] .about-section-title{color:#edf7ff;text-shadow:0 2px 9px rgba(0,0,0,.55)}
+body[data-theme="dark"] .subtitle,body[data-theme="dark"] .footer{color:#c1d9ec;text-shadow:0 1px 5px rgba(0,0,0,.35)}
+body[data-theme="dark"] .card,body[data-theme="dark"] .day,body[data-theme="dark"] .notice,body[data-theme="dark"] .news-card,body[data-theme="dark"] .about-card,body[data-theme="dark"] .profile-panel{color:#ecf6ff;border-color:rgba(195,224,246,.22);background:linear-gradient(145deg,rgba(20,39,59,.91),rgba(11,27,46,.87));box-shadow:0 6px 0 rgba(1,10,22,.55),0 16px 28px rgba(0,0,0,.22),inset 0 1px 2px rgba(255,255,255,.11)}
+body[data-theme="dark"] .card h3,body[data-theme="dark"] .day h3,body[data-theme="dark"] .about-card h3,body[data-theme="dark"] .news-caption,body[data-theme="dark"] .profile-panel h3,body[data-theme="dark"] .profile-identity h3{color:#f0f8ff;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+body[data-theme="dark"] .card p,body[data-theme="dark"] .about-card p,body[data-theme="dark"] .about-card li,body[data-theme="dark"] .news-date,body[data-theme="dark"] .profile-identity p,body[data-theme="dark"] .profile-hint{color:#b9d0e4}
+body[data-theme="dark"] .choice,body[data-theme="dark"] .back,body[data-theme="dark"] .news-refresh{color:#eaf6ff;background:linear-gradient(145deg,#244866,#102d49);border-color:rgba(202,230,249,.22);box-shadow:0 5px 0 #071d32,0 10px 18px rgba(0,0,0,.28),inset 0 1px 2px rgba(255,255,255,.14)}
+body[data-theme="dark"] #appointmentForm{background:linear-gradient(145deg,rgba(22,43,65,.96),rgba(10,27,47,.92));border-color:rgba(208,232,249,.22)}
+body[data-theme="dark"] #appointmentForm input,body[data-theme="dark"] #appointmentForm textarea{color:#f0f8ff;background:rgba(5,21,39,.78);border-color:rgba(180,215,241,.28)}
+body[data-theme="dark"] #appointmentForm label{color:#c5dced}
+body[data-theme="dark"] .bottom-nav{background:linear-gradient(145deg,rgba(12,29,48,.94),rgba(7,20,36,.91));border-color:rgba(215,239,255,.16);box-shadow:0 7px 0 rgba(0,0,0,.35),0 15px 32px rgba(0,0,0,.34),inset 0 1px 3px rgba(255,255,255,.12)}
+body[data-theme="dark"] .nav-btn{color:#aec7dc}
+body[data-theme="dark"] .nav-btn span{background:linear-gradient(145deg,#294c69,#132f4a);border-color:rgba(202,230,248,.18);box-shadow:0 3px 0 #071d32,0 5px 9px rgba(0,0,0,.28),inset 0 1px 2px rgba(255,255,255,.12)}
+body[data-theme="dark"] .nav-btn.active{color:#fff;background:linear-gradient(145deg,rgba(37,88,128,.9),rgba(15,48,77,.94));box-shadow:inset 0 2px 4px rgba(255,255,255,.12),0 3px 0 #071d32}
+body[data-theme="dark"] .nav-btn.active span{background:linear-gradient(145deg,#3477a7,#174365)}
+.profile-identity{display:flex;align-items:center;gap:15px;padding:17px;margin-bottom:15px;border:1px solid rgba(255,255,255,.96);border-radius:23px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(222,241,255,.82));box-shadow:0 6px 0 rgba(137,188,221,.55),0 13px 24px rgba(22,77,120,.13),inset 0 2px 3px #fff}
+.profile-avatar-wrap{width:76px;height:76px;flex:0 0 76px;position:relative;overflow:hidden;display:grid;place-items:center;border-radius:50%;border:3px solid #fff;background:linear-gradient(145deg,#dff2ff,#80bde7);box-shadow:0 4px 0 #9fc6e4,0 8px 16px rgba(16,70,115,.20),inset 0 2px 4px #fff}
+.profile-avatar-wrap img{width:100%;height:100%;object-fit:cover;display:block}.profile-avatar-wrap img[hidden]{display:none}.profile-avatar-fallback{font-size:34px;filter:drop-shadow(0 2px 2px #568bb4)}
+.profile-identity h3{color:#123f65;font-size:17px;margin:0 0 5px}.profile-identity p{color:#66839d;font-size:13px;margin:0 0 4px}.profile-hint{color:#7894aa;font-size:10px;letter-spacing:.3px;line-height:1.45}
+.profile-panel{position:relative;margin:13px 0;padding:17px;border:1px solid rgba(255,255,255,.96);border-radius:21px;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(229,244,255,.84));box-shadow:0 5px 0 rgba(151,196,225,.5),0 10px 19px rgba(24,79,122,.11),inset 0 2px 3px #fff}
+.profile-panel-head{display:flex;align-items:center;gap:12px;margin-bottom:13px}.profile-setting-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:14px;background:linear-gradient(145deg,#fff,#d3ecff);border:1px solid white;box-shadow:0 4px 0 #afd0e8,0 7px 12px rgba(20,76,120,.12);font-size:21px}
+.profile-panel h3{font-size:14px;color:#174b78;margin-bottom:3px}.profile-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.profile-option{min-height:44px;padding:10px 8px;border-radius:13px;border:1px solid #d5e9f8;background:linear-gradient(145deg,#fff,#e6f4ff);color:#234f72;font-size:12px;font-weight:800;box-shadow:0 3px 0 #bad8ed,0 6px 10px rgba(21,79,124,.09);cursor:pointer;transition:transform .16s ease,box-shadow .16s ease}
+.profile-option.active{color:#fff;border-color:#2b7eb4;background:linear-gradient(145deg,#174b78,#3896ce);box-shadow:0 4px 0 #10385d,0 8px 14px rgba(21,79,124,.2),inset 0 1px 2px rgba(255,255,255,.3)}.profile-option:active{transform:translateY(2px)}
+.profile-theme-button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #d5e9f8;border-radius:15px;padding:12px 13px;background:linear-gradient(145deg,#fff,#e6f4ff);color:#234f72;font-weight:800;box-shadow:0 4px 0 #bad8ed,0 7px 12px rgba(21,79,124,.09);cursor:pointer}
+.theme-switch{width:48px;height:27px;flex:0 0 48px;border-radius:99px;padding:3px;background:linear-gradient(145deg,#c4d9ea,#edf7ff);box-shadow:inset 0 2px 4px rgba(28,80,119,.18)}.theme-switch-knob{display:block;width:21px;height:21px;border-radius:50%;background:linear-gradient(145deg,#fff,#dceeff);box-shadow:0 2px 4px rgba(15,60,97,.25);transition:transform .2s ease}
+body[data-theme="dark"] .profile-identity{background:linear-gradient(145deg,rgba(20,39,59,.94),rgba(10,27,46,.9));border-color:rgba(195,224,246,.22);box-shadow:0 6px 0 rgba(1,10,22,.55),0 13px 24px rgba(0,0,0,.22),inset 0 1px 2px rgba(255,255,255,.1)}
+body[data-theme="dark"] .profile-option,body[data-theme="dark"] .profile-theme-button{color:#deeffc;background:linear-gradient(145deg,#233f59,#102a43);border-color:rgba(202,230,248,.2);box-shadow:0 3px 0 #071d32,0 6px 10px rgba(0,0,0,.22)}
+body[data-theme="dark"] .profile-option.active{color:white;background:linear-gradient(145deg,#267caf,#17486f);box-shadow:0 4px 0 #071d32,0 8px 14px rgba(0,0,0,.25)}body[data-theme="dark"] .theme-switch{background:linear-gradient(145deg,#071b30,#315878)}body[data-theme="dark"] .theme-switch-knob{transform:translateX(21px);background:linear-gradient(145deg,#f7dc91,#e4a73d)}
+@media(max-width:380px){.profile-identity{padding:14px;gap:12px}.profile-avatar-wrap{width:66px;height:66px;flex-basis:66px}.profile-options{gap:7px}.profile-option{font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -654,67 +693,67 @@ button.card:active{transform:translateY(4px) scale(.985);box-shadow:0 2px 0 rgba
 </header>
 
 <main id="home" class="page active">
- <h2 class="welcome" id="greetingTitle">Assalomu alaykum! 👋</h2>
- <p class="subtitle">Litsey portaliga xush kelibsiz. Kerakli bo‘limni tanlang.</p>
- <h3 class="section-title">Asosiy bo‘limlar</h3>
+ <h2 class="welcome" id="greetingTitle" data-i18n="greeting">Assalomu alaykum! 👋</h2>
+ <p class="subtitle" data-i18n="homeWelcome">Litsey portaliga xush kelibsiz. Kerakli bo‘limni tanlang.</p>
+ <h3 class="section-title" data-i18n="mainSections">Asosiy bo‘limlar</h3>
 
  <div class="grid">
   <button class="card" onclick="showPage('courses')">
-   <span class="icon">📚</span><h3>Dars jadvali</h3>
-   <p>Guruhlar va haftalik darslar</p>
+   <span class="icon">📚</span><h3 data-i18n="scheduleCard">Dars jadvali</h3>
+   <p data-i18n="scheduleCardDesc">Guruhlar va haftalik darslar</p>
   </button>
   <button class="card" onclick="showPage('director')">
-   <span class="icon">📅</span><h3>Direktor qabuli</h3>
-   <p>Qabul uchun sana tanlash</p>
+   <span class="icon">📅</span><h3 data-i18n="directorCard">Direktor qabuli</h3>
+   <p data-i18n="directorCardDesc">Qabul uchun sana tanlash</p>
   </button>
   <button class="card" onclick="showPage('about')">
-   <span class="icon">🏛️</span><h3>Litsey haqida</h3>
-   <p>Tarix, ta’lim yo‘nalishlari va aloqa</p>
+   <span class="icon">🏛️</span><h3 data-i18n="aboutCard">Litsey haqida</h3>
+   <p data-i18n="aboutCardDesc">Tarix, ta’lim yo‘nalishlari va aloqa</p>
   </button>
   <button class="card" onclick="showPage('news')">
-   <span class="icon">📢</span><h3>Yangiliklar</h3>
-   <p>Litsey yangiliklari</p>
+   <span class="icon">📢</span><h3 data-i18n="newsCard">Yangiliklar</h3>
+   <p data-i18n="newsCardDesc">Litsey yangiliklari</p>
   </button>
 </div>
 </main>
 
 <section id="courses" class="page">
- <button class="back" onclick="showPage('home')">← Bosh sahifa</button>
- <h2 class="welcome">📚 Dars jadvali</h2>
- <p class="subtitle">Kursni tanlang</p>
- <button class="choice" onclick="showPage('groups')">2-kurs →</button>
+ <button class="back" onclick="showPage('home')" data-i18n="backHome">← Bosh sahifa</button>
+ <h2 class="welcome" data-i18n="scheduleTitle">📚 Dars jadvali</h2>
+ <p class="subtitle" data-i18n="chooseCourse">Kursni tanlang</p>
+ <button class="choice" onclick="showPage('groups')" data-i18n="secondCourse">2-kurs →</button>
 </section>
 
 <section id="groups" class="page">
  <button class="back" onclick="showPage('courses')">← Orqaga</button>
- <h2 class="welcome">2-kurs — 25-4</h2>
- <p class="subtitle">Guruhni tanlang</p>
- <button class="choice" onclick="showSchedule(1)">1-guruh</button>
- <button class="choice" onclick="showSchedule(2)">2-guruh</button>
+ <h2 class="welcome" data-i18n="groupTitle">2-kurs — 25-4</h2>
+ <p class="subtitle" data-i18n="chooseGroup">Guruhni tanlang</p>
+ <button class="choice" onclick="showSchedule(1)" data-i18n="groupOne">1-guruh</button>
+ <button class="choice" onclick="showSchedule(2)" data-i18n="groupTwo">2-guruh</button>
 </section>
 
 <section id="schedule" class="page">
  <button class="back" onclick="showPage('groups')">← Guruhlarni tanlash</button>
  <h2 class="welcome" id="scheduleTitle">25-4</h2>
- <p class="subtitle">Haftalik dars jadvali</p>
- <div class="notice">🔵 Umumiy darslar ikkala guruh uchun bir xil vaqtda o‘tiladi.</div>
+ <p class="subtitle" data-i18n="weeklySchedule">Haftalik dars jadvali</p>
+ <div class="notice" data-i18n="scheduleNotice">🔵 Umumiy darslar ikkala guruh uchun bir xil vaqtda o‘tiladi.</div>
  <div id="scheduleContent"></div>
 </section>
 
 
 <section id="about" class="page">
- <button class="back" onclick="showPage('home')">← Bosh sahifa</button>
- <h2 class="welcome">🏛️ Litsey haqida</h2>
- <p class="subtitle">O‘zbekiston xalqaro islomshunoslik akademiyasi akademik litseyi</p>
+ <button class="back" onclick="showPage('home')" data-i18n="backHome">← Bosh sahifa</button>
+ <h2 class="welcome" data-i18n="aboutTitle">🏛️ Litsey haqida</h2>
+ <p class="subtitle" data-i18n="aboutSubtitle">O‘zbekiston xalqaro islomshunoslik akademiyasi akademik litseyi</p>
 
  <div class="about-hero">
   <div class="about-hero-mark">🕌</div>
-  <h3>Bilim, ma’rifat va kelajak sari</h3>
+  <h3 data-i18n="aboutHeroTitle">Bilim, ma’rifat va kelajak sari</h3>
   <p>Akademik litsey o‘quvchilarning umumta’lim fanlari bo‘yicha bilimlarini chuqurlashtirish, mustaqil fikrlashini rivojlantirish va keyingi ta’lim bosqichiga tayyorlanishiga xizmat qiladi.</p>
   <span class="about-label">ISLAMIC LYCEUM</span>
  </div>
 
- <h3 class="about-section-title">📜 Tashkil topishi va tarixi</h3>
+ <h3 class="about-section-title" data-i18n="historyTitle">📜 Tashkil topishi va tarixi</h3>
  <div class="about-card">
   <div class="about-timeline">
    <p><span class="about-year">1999</span> Akademik litsey O‘zbekiston Respublikasi Vazirlar Mahkamasining 1999-yil 6-maydagi 224-son qaroriga asosan tashkil etilgan.</p>
@@ -723,7 +762,7 @@ button.card:active{transform:translateY(4px) scale(.985);box-shadow:0 2px 0 rgba
   </div>
  </div>
 
- <h3 class="about-section-title">📚 Ta’lim yo‘nalishlari</h3>
+ <h3 class="about-section-title" data-i18n="educationTitle">📚 Ta’lim yo‘nalishlari</h3>
  <div class="about-card">
   <p>Rasmiy akademiya sahifasida litseyda quyidagi yo‘nalishlar ko‘rsatilgan:</p>
   <ul>
@@ -734,7 +773,7 @@ button.card:active{transform:translateY(4px) scale(.985);box-shadow:0 2px 0 rgba
   <p style="margin-top:9px">Darslar fanlarga ixtisoslashgan xonalarda zamonaviy pedagogik texnologiyalar asosida tashkil etiladi.</p>
  </div>
 
- <h3 class="about-section-title">📍 Manzil va aloqa</h3>
+ <h3 class="about-section-title" data-i18n="contactsTitle">📍 Manzil va aloqa</h3>
  <div class="about-card">
   <div class="about-contact-list">
    <a class="about-contact" href="https://t.me/IIAU_AL_OFFICIAL" target="_blank" rel="noopener noreferrer">
@@ -759,10 +798,10 @@ button.card:active{transform:translateY(4px) scale(.985);box-shadow:0 2px 0 rgba
 
 
 <section id="news" class="page">
- <button class="back" onclick="showPage('home')">← Bosh sahifa</button>
- <h2 class="welcome">📢 Litsey yangiliklari</h2>
- <p class="subtitle">Litsey hayotidagi so‘nggi xabarlar</p>
- <button class="news-refresh" type="button" onclick="loadNews()">↻ Yangiliklarni yangilash</button>
+ <button class="back" onclick="showPage('home')" data-i18n="backHome">← Bosh sahifa</button>
+ <h2 class="welcome" data-i18n="newsTitle">📢 Litsey yangiliklari</h2>
+ <p class="subtitle" data-i18n="newsSubtitle">Litsey hayotidagi so‘nggi xabarlar</p>
+ <button class="news-refresh" type="button" onclick="loadNews()" data-i18n="refreshNews">↻ Yangiliklarni yangilash</button>
  <div id="newsList" aria-live="polite">
   <div class="news-card">
    <p class="news-caption">📰 Yangiliklar yuklanmoqda...</p>
@@ -771,29 +810,29 @@ button.card:active{transform:translateY(4px) scale(.985);box-shadow:0 2px 0 rgba
 </section>
 
 <section id="director" class="page">
- <button class="back" onclick="showPage('home')">← Bosh sahifa</button>
+ <button class="back" onclick="showPage('home')" data-i18n="backHome">← Bosh sahifa</button>
 
- <h2 class="welcome">📅 Direktor qabuli</h2>
- <p class="subtitle">Qabul uchun ariza yuborish</p>
+ <h2 class="welcome" data-i18n="directorTitle">📅 Direktor qabuli</h2>
+ <p class="subtitle" data-i18n="directorSubtitle">Qabul uchun ariza yuborish</p>
 
  <form id="appointmentForm">
-  <input id="studentName" type="text" placeholder="Ism va familiya" required>
+  <input id="studentName" type="text" placeholder="Ism va familiya" data-i18n-placeholder="studentNamePlaceholder" required>
 
-  <input id="studentCourse" type="text" placeholder="Kurs va guruh" required>
+  <input id="studentCourse" type="text" placeholder="Kurs va guruh" data-i18n-placeholder="studentCoursePlaceholder" required>
 
-  <label for="appointmentDate">Qabul sanasi:</label>
+  <label for="appointmentDate" data-i18n="appointmentDateLabel">Qabul sanasi:</label>
   <input id="appointmentDate" type="date" required>
 
-  <textarea id="appointmentReason" placeholder="Murojaat sababini yozing" required></textarea>
+  <textarea id="appointmentReason" placeholder="Murojaat sababini yozing" data-i18n-placeholder="appointmentReasonPlaceholder" required></textarea>
 
-  <button class="choice" type="submit">📩 Ariza yuborish</button>
+  <button class="choice" type="submit" data-i18n="submitAppointment">📩 Ariza yuborish</button>
  </form>
 </section>
  <section id="applications" class="page">
- <button class="back" onclick="showPage('home')">← Bosh sahifa</button>
+ <button class="back" onclick="showPage('home')" data-i18n="backHome">← Bosh sahifa</button>
 
- <h2 class="welcome">📄 Arizalarim</h2>
- <p class="subtitle">Yuborgan murojaatlaringiz holati</p>
+ <h2 class="welcome" data-i18n="applicationsTitle">📄 Arizalarim</h2>
+ <p class="subtitle" data-i18n="applicationsSubtitle">Yuborgan murojaatlaringiz holati</p>
 
 <div id="applicationsList">
  <div class="card">
@@ -803,14 +842,33 @@ button.card:active{transform:translateY(4px) scale(.985);box-shadow:0 2px 0 rgba
 </div>
 </section>
  <section id="profile" class="page">
- <button class="back" onclick="showPage('home')">← Bosh sahifa</button>
-
- <h2 class="welcome">👤 Mening profilim</h2>
- <p class="subtitle">Shaxsiy ma’lumotlar</p>
-
- <div class="card">
-  <h3 id="profileName">O‘quvchi</h3>
-  <p id="profileUsername">@username</p>
+ <button class="back" onclick="showPage('home')" data-i18n="backHome">← Bosh sahifa</button>
+ <h2 class="welcome" data-i18n="profileTitle">👤 Profil</h2>
+ <p class="subtitle" data-i18n="profileSubtitle">Shaxsiy ma’lumotlar va sozlamalar</p>
+ <div class="profile-identity">
+  <div class="profile-avatar-wrap">
+   <img id="profileAvatar" alt="Telegram avatar" hidden>
+   <span id="profileAvatarFallback" class="profile-avatar-fallback">👤</span>
+  </div>
+  <div style="min-width:0">
+   <h3 id="profileName">O‘quvchi</h3>
+   <p id="profileUsername">@username</p>
+   <span class="profile-hint" data-i18n="telegramAccount">TELEGRAM HISOBI</span>
+  </div>
+ </div>
+ <div class="profile-panel">
+  <div class="profile-panel-head"><span class="profile-setting-icon">🌐</span><div><h3 data-i18n="languageTitle">Til</h3><p class="profile-hint" data-i18n="languageHint">Ilova tilini tanlang</p></div></div>
+  <div class="profile-options" role="group" aria-label="Language">
+   <button type="button" id="langUz" class="profile-option" onclick="setLanguage('uz')">🇺🇿 O‘zbekcha</button>
+   <button type="button" id="langRu" class="profile-option" onclick="setLanguage('ru')">🇷🇺 Русский</button>
+  </div>
+ </div>
+ <div class="profile-panel">
+  <div class="profile-panel-head"><span class="profile-setting-icon">🎨</span><div><h3 data-i18n="themeTitle">Mavzu</h3><p class="profile-hint" data-i18n="themeHint">Kunduzgi yoki tungi ko‘rinish</p></div></div>
+  <button type="button" class="profile-theme-button" id="themeToggle" onclick="toggleTheme()" aria-pressed="false">
+   <span style="display:flex;align-items:center;gap:9px"><span id="themeIcon">🌙</span><span id="themeLabel">Tungi rejim</span></span>
+   <span class="theme-switch"><span class="theme-switch-knob"></span></span>
+  </button>
  </div>
 </section>
  <!-- DIREKTOR PANELI -->
@@ -820,8 +878,8 @@ button.card:active{transform:translateY(4px) scale(.985);box-shadow:0 2px 0 rgba
   ← Bosh sahifa
  </button>
 
- <h2 class="welcome">🛡️ Direktor paneli</h2>
- <p class="subtitle">Kelgan arizalarni boshqarish</p>
+ <h2 class="welcome" data-i18n="adminTitle">🛡️ Direktor paneli</h2>
+ <p class="subtitle" data-i18n="adminSubtitle">Kelgan arizalarni boshqarish</p>
 
  <div class="card">
   <h3>📩 Barcha arizalar</h3>
@@ -840,22 +898,22 @@ button.card:active{transform:translateY(4px) scale(.985);box-shadow:0 2px 0 rgba
 
  <button onclick="showPage('home')" class="nav-btn active" id="nav-home">
   <span>🏠</span>
-  <small>Bosh sahifa</small>
+  <small data-i18n="navHome">Bosh sahifa</small>
  </button>
 
  <button onclick="showPage('applications')" class="nav-btn" id="nav-applications">
   <span>📄</span>
-  <small>Arizalarim</small>
+  <small data-i18n="navApplications">Arizalarim</small>
  </button>
 
  <button onclick="showPage('profile')" class="nav-btn" id="nav-profile">
   <span>👤</span>
-  <small>Profil</small>
+  <small data-i18n="navProfile">Profil</small>
  </button>
 
  <button onclick="showPage('admin')" class="nav-btn" id="nav-admin" style="display:none;">
   <span>🛡️</span>
-  <small>Direktor</small>
+  <small data-i18n="navDirector">Direktor</small>
  </button>
 
 </nav>
@@ -876,26 +934,84 @@ const API_BASE='https://islamic-lyceum-server.onrender.com';
 const tg=window.Telegram.WebApp;
 tg.ready();
 tg.expand();
-// O'quvchining Telegram ismini chiqarish
-const telegramUser = tg.initDataUnsafe?.user;
-
+// Telegram profil ma’lumotlari: ism, username va avatar.
+const telegramUser = tg.initDataUnsafe?.user || null;
+const firstName = telegramUser?.first_name || '';
 if (telegramUser) {
- const fullName = [telegramUser.first_name, telegramUser.last_name]
-  .filter(Boolean).join(' ');
-
- document.getElementById('profileName').textContent =
-  fullName || 'O‘quvchi';
-
- document.getElementById('profileUsername').textContent =
-  telegramUser.username
-   ? '@' + telegramUser.username
-   : 'Username mavjud emas';
-
- if (telegramUser.first_name) {
-  document.getElementById('greetingTitle').textContent =
-   'Assalomu alaykum, ' + telegramUser.first_name + '! 👋';
+ const fullName = [telegramUser.first_name, telegramUser.last_name].filter(Boolean).join(' ');
+ document.getElementById('profileName').textContent = fullName || 'O‘quvchi';
+ document.getElementById('profileUsername').textContent = telegramUser.username ? '@' + telegramUser.username : 'Username mavjud emas';
+ const avatar = document.getElementById('profileAvatar');
+ const avatarFallback = document.getElementById('profileAvatarFallback');
+ if (telegramUser.photo_url && avatar) {
+  avatar.src = telegramUser.photo_url;
+  avatar.hidden = false;
+  avatar.onload = () => { if (avatarFallback) avatarFallback.hidden = true; };
+  avatar.onerror = () => { avatar.hidden = true; if (avatarFallback) avatarFallback.hidden = false; };
  }
 }
+
+const translations = {
+ uz: {
+  greeting:'Assalomu alaykum! 👋',homeWelcome:'Litsey portaliga xush kelibsiz. Kerakli bo‘limni tanlang.',mainSections:'Asosiy bo‘limlar',
+  scheduleCard:'Dars jadvali',scheduleCardDesc:'Guruhlar va haftalik darslar',directorCard:'Direktor qabuli',directorCardDesc:'Qabul uchun sana tanlash',aboutCard:'Litsey haqida',aboutCardDesc:'Tarix, ta’lim yo‘nalishlari va aloqa',newsCard:'Yangiliklar',newsCardDesc:'Litsey yangiliklari',
+  scheduleTitle:'📚 Dars jadvali',chooseCourse:'Kursni tanlang',secondCourse:'2-kurs →',groupTitle:'2-kurs — 25-4',chooseGroup:'Guruhni tanlang',groupOne:'1-guruh',groupTwo:'2-guruh',weeklySchedule:'Haftalik dars jadvali',scheduleNotice:'🔵 Umumiy darslar ikkala guruh uchun bir xil vaqtda o‘tiladi.',
+  aboutTitle:'🏛️ Litsey haqida',aboutSubtitle:'O‘zbekiston xalqaro islomshunoslik akademiyasi akademik litseyi',aboutHeroTitle:'Bilim, ma’rifat va kelajak sari',historyTitle:'📜 Tashkil topishi va tarixi',educationTitle:'📚 Ta’lim yo‘nalishlari',contactsTitle:'📍 Manzil va aloqa',
+  newsTitle:'📢 Litsey yangiliklari',newsSubtitle:'Litsey hayotidagi so‘nggi xabarlar',refreshNews:'↻ Yangiliklarni yangilash',directorTitle:'📅 Direktor qabuli',directorSubtitle:'Qabul uchun ariza yuborish',
+  studentNamePlaceholder:'Ism va familiya',studentCoursePlaceholder:'Kurs va guruh',appointmentDateLabel:'Qabul sanasi:',appointmentReasonPlaceholder:'Murojaat sababini yozing',submitAppointment:'📩 Ariza yuborish',applicationsTitle:'📄 Arizalarim',applicationsSubtitle:'Yuborgan murojaatlaringiz holati',backHome:'← Bosh sahifa',
+  profileTitle:'👤 Profil',profileSubtitle:'Shaxsiy ma’lumotlar va sozlamalar',telegramAccount:'TELEGRAM HISOBI',languageTitle:'Til',languageHint:'Ilova tilini tanlang',themeTitle:'Mavzu',themeHint:'Kunduzgi yoki tungi ko‘rinish',lightTheme:'Kunduzgi rejim',darkTheme:'Tungi rejim',
+  navHome:'Bosh sahifa',navApplications:'Arizalarim',navProfile:'Profil',navDirector:'Direktor',adminTitle:'🛡️ Direktor paneli',adminSubtitle:'Kelgan arizalarni boshqarish',usernameMissing:'Username mavjud emas'
+ },
+ ru: {
+  greeting:'Здравствуйте! 👋',homeWelcome:'Добро пожаловать в портал лицея. Выберите нужный раздел.',mainSections:'Основные разделы',
+  scheduleCard:'Расписание',scheduleCardDesc:'Группы и расписание занятий',directorCard:'Приём директора',directorCardDesc:'Выбор даты приёма',aboutCard:'О лицее',aboutCardDesc:'История, направления обучения и контакты',newsCard:'Новости',newsCardDesc:'Новости лицея',
+  scheduleTitle:'📚 Расписание',chooseCourse:'Выберите курс',secondCourse:'2-й курс →',groupTitle:'2-й курс — 25-4',chooseGroup:'Выберите группу',groupOne:'1-я группа',groupTwo:'2-я группа',weeklySchedule:'Расписание на неделю',scheduleNotice:'🔵 Общие занятия для обеих групп проходят в одно и то же время.',
+  aboutTitle:'🏛️ О лицее',aboutSubtitle:'Академический лицей Международной исламской академии Узбекистана',aboutHeroTitle:'К знаниям, просвещению и будущему',historyTitle:'📜 Создание и история',educationTitle:'📚 Направления обучения',contactsTitle:'📍 Адрес и контакты',
+  newsTitle:'📢 Новости лицея',newsSubtitle:'Последние новости из жизни лицея',refreshNews:'↻ Обновить новости',directorTitle:'📅 Приём директора',directorSubtitle:'Подать заявку на приём',
+  studentNamePlaceholder:'Имя и фамилия',studentCoursePlaceholder:'Курс и группа',appointmentDateLabel:'Дата приёма:',appointmentReasonPlaceholder:'Напишите причину обращения',submitAppointment:'📩 Отправить заявку',applicationsTitle:'📄 Мои заявки',applicationsSubtitle:'Статус отправленных обращений',backHome:'← На главную',
+  profileTitle:'👤 Профиль',profileSubtitle:'Личные данные и настройки',telegramAccount:'АККАУНТ TELEGRAM',languageTitle:'Язык',languageHint:'Выберите язык приложения',themeTitle:'Тема',themeHint:'Светлый или тёмный режим',lightTheme:'Дневная тема',darkTheme:'Ночная тема',
+  navHome:'Главная',navApplications:'Мои заявки',navProfile:'Профиль',navDirector:'Директор',adminTitle:'🛡️ Панель директора',adminSubtitle:'Управление поступившими заявками',usernameMissing:'Имя пользователя не указано'
+ }
+};
+let currentLanguage = 'uz';
+let currentTheme = 'light';
+try {
+ const savedLanguage = localStorage.getItem('il_language');
+ const telegramLanguage = (telegramUser?.language_code || '').toLowerCase();
+ currentLanguage = savedLanguage === 'ru' || savedLanguage === 'uz' ? savedLanguage : (telegramLanguage.startsWith('ru') ? 'ru' : 'uz');
+ currentTheme = localStorage.getItem('il_theme') === 'dark' ? 'dark' : 'light';
+} catch (storageError) {}
+function applyLanguage() {
+ const dict = translations[currentLanguage] || translations.uz;
+ document.documentElement.lang = currentLanguage;
+ document.querySelectorAll('[data-i18n]').forEach(el => { const key=el.dataset.i18n; if(dict[key]) el.textContent=dict[key]; });
+ document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const key=el.dataset.i18nPlaceholder; if(dict[key]) el.placeholder=dict[key]; });
+ if (firstName) document.getElementById('greetingTitle').textContent = (currentLanguage === 'ru' ? 'Здравствуйте, ' : 'Assalomu alaykum, ') + firstName + '! 👋';
+ if (!telegramUser?.username) document.getElementById('profileUsername').textContent = dict.usernameMissing;
+ document.getElementById('langUz')?.classList.toggle('active', currentLanguage === 'uz');
+ document.getElementById('langRu')?.classList.toggle('active', currentLanguage === 'ru');
+ const label=document.getElementById('themeLabel'); const icon=document.getElementById('themeIcon');
+ if(label) label.textContent=currentTheme === 'light' ? dict.lightTheme : dict.darkTheme;
+ if(icon) icon.textContent=currentTheme === 'light' ? '🌙' : '☀️';
+}
+function setLanguage(language) {
+ if (!translations[language]) return;
+ currentLanguage=language;
+ try { localStorage.setItem('il_language', language); } catch (storageError) {}
+ applyLanguage();
+}
+function applyTheme() {
+ document.body.dataset.theme=currentTheme;
+ const toggle=document.getElementById('themeToggle');
+ if(toggle) toggle.setAttribute('aria-pressed', currentTheme === 'dark' ? 'true' : 'false');
+ applyLanguage();
+}
+function toggleTheme() {
+ currentTheme=currentTheme === 'light' ? 'dark' : 'light';
+ try { localStorage.setItem('il_theme', currentTheme); } catch (storageError) {}
+ applyTheme();
+}
+applyTheme();
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>{
   p.classList.remove('active');
@@ -1294,7 +1410,7 @@ const groupLessons={
 const days=["Dushanba","Seshanba","Chorshanba","Payshanba","Juma"];
 
 function showSchedule(group){
- document.getElementById('scheduleTitle').textContent='25-4 — '+group+'-guruh';
+ document.getElementById('scheduleTitle').textContent = currentLanguage === 'ru' ? '2-й курс — 25-4 — группа ' + group : '25-4 — ' + group + '-guruh';
  const content=document.getElementById('scheduleContent');
  content.innerHTML='';
 
