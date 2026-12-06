@@ -342,10 +342,83 @@ function showPage(id){
  if(activeButton){
   activeButton.classList.add('active');
  }
-
+if(id === 'applications'){
+ loadApplications();
+}
  window.scrollTo(0,0);
 }
+// HTML xavfsiz chiqarish
+function escapeHTML(value){
+ return String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[char]));
+}
 
+// O'quvchining arizalarini yuklash
+async function loadApplications(){
+ const list = document.getElementById('applicationsList');
+
+ if(!list) return;
+
+ list.innerHTML = `
+  <div class="card">
+   <h3>⏳ Yuklanmoqda...</h3>
+  </div>
+ `;
+
+ try{
+  const response = await fetch(
+   'https://islamic-lyceum-server.onrender.com/api/my-appointments',
+   {
+    method:'POST',
+    headers:{
+     'Content-Type':'application/json'
+    },
+    body:JSON.stringify({
+     initData:tg.initData
+    })
+   }
+  );
+
+  const result = await response.json();
+
+  if(!response.ok){
+   throw new Error(result.error || 'Ma’lumotlarni olishda xatolik');
+  }
+
+  if(!result.appointments || result.appointments.length === 0){
+   list.innerHTML = `
+    <div class="card">
+     <h3>📭 Hozircha arizalar yo‘q</h3>
+     <p>Yuborgan arizalaringiz shu yerda ko‘rinadi.</p>
+    </div>
+   `;
+   return;
+  }
+
+  list.innerHTML = result.appointments.map(item => `
+   <div class="card">
+    <h3>📄 Ariza #${escapeHTML(item.id)}</h3>
+    <p>🎓 Kurs/guruh: ${escapeHTML(item.course)}</p>
+    <p>📅 Sana: ${escapeHTML(item.date)}</p>
+    <p>📝 Sabab: ${escapeHTML(item.reason)}</p>
+    <p>📌 Holati: <b>${escapeHTML(item.status)}</b></p>
+   </div>
+  `).join('');
+
+ }catch(error){
+  list.innerHTML = `
+   <div class="card">
+    <h3>⚠️ Xatolik</h3>
+    <p>${escapeHTML(error.message)}</p>
+   </div>
+  `;
+ }
+}
 function alertMessage(name){
  if(tg.showAlert) tg.showAlert(name+' bo‘limi tez orada ishga tushadi!');
  else alert(name+' bo‘limi tez orada ishga tushadi!');
