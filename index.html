@@ -308,6 +308,60 @@ body.news-modal-open { overflow:hidden; touch-action:none; }
  font-weight:bold;
 }
 
+
+/* LITSEY HAQIDA */
+.about-hero {
+ background:linear-gradient(145deg,#102e50,#24618c 65%,#398bc4);
+ color:#fff;
+ padding:23px 20px;
+ border-radius:22px;
+ margin-bottom:20px;
+ box-shadow:0 10px 25px #174b7830, inset 0 1px 2px #ffffff55;
+}
+.about-hero-mark { font-size:34px; margin-bottom:12px; }
+.about-hero h3 { font-size:19px; line-height:1.35; margin-bottom:10px; }
+.about-hero p { color:#e1f1ff; font-size:13px; line-height:1.6; }
+.about-label {
+ display:inline-block;
+ margin-top:15px;
+ padding:7px 11px;
+ border:1px solid #ffffff55;
+ border-radius:999px;
+ background:#ffffff18;
+ color:#f2f9ff;
+ font-size:10px;
+ letter-spacing:.3px;
+}
+.about-grid {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+ margin-bottom:16px;
+}
+.about-card {
+ min-height:145px;
+ padding:17px 14px;
+ border:1px solid #d6eaff;
+ border-radius:18px;
+ background:rgba(255,255,255,.86);
+ box-shadow:0 5px 16px #204d7010;
+}
+.about-card .about-icon { display:block; font-size:25px; margin-bottom:10px; }
+.about-card h3 { color:#183e65; font-size:14px; margin-bottom:7px; }
+.about-card p { color:#718ba5; font-size:11px; line-height:1.5; }
+.about-note {
+ padding:14px 15px;
+ border-left:4px solid #3285c5;
+ border-radius:12px;
+ background:#e6f3ff;
+ color:#52799b;
+ font-size:12px;
+ line-height:1.55;
+}
+@media (max-width:360px) {
+ .about-grid { grid-template-columns:1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -334,9 +388,9 @@ body.news-modal-open { overflow:hidden; touch-action:none; }
    <span class="icon">📅</span><h3>Direktor qabuli</h3>
    <p>Qabul uchun sana tanlash</p>
   </button>
-  <button class="card" onclick="alertMessage('Litsey haqida')">
+  <button class="card" onclick="showPage('about')">
    <span class="icon">🏛️</span><h3>Litsey haqida</h3>
-   <p>Biz haqimizda ma'lumot</p>
+   <p>Litsey va uning faoliyati haqida</p>
   </button>
   <button class="card" onclick="showPage('news')">
    <span class="icon">📢</span><h3>Yangiliklar</h3>
@@ -344,6 +398,45 @@ body.news-modal-open { overflow:hidden; touch-action:none; }
   </button>
 </div>
 </main>
+
+<section id="about" class="page">
+ <button class="back" onclick="showPage('home')">← Bosh sahifa</button>
+ <h2 class="welcome">🏛️ Litsey haqida</h2>
+ <p class="subtitle">O‘zbekiston xalqaro islomshunoslik akademiyasi akademik litseyi</p>
+
+ <div class="about-hero">
+  <div class="about-hero-mark">🕌</div>
+  <h3>Bilim, tarbiya va kelajak sari</h3>
+  <p>Akademik litsey — o‘quvchilarning bilimini chuqurlashtirish, mustaqil fikrlashini rivojlantirish va keyingi ta’lim bosqichiga tayyorlanishiga xizmat qiladigan ta’lim maskani.</p>
+  <span class="about-label">ISLAMIC LYCEUM</span>
+ </div>
+
+ <h3 class="section-title">Litsey haqida ma’lumot</h3>
+ <div class="about-grid">
+  <article class="about-card">
+   <span class="about-icon">📚</span>
+   <h3>Ta’lim yo‘nalishlari</h3>
+   <p>Litseyda mavjud ta’lim yo‘nalishlari va fanlar haqidagi tasdiqlangan ma’lumotlar shu yerda joylashtiriladi.</p>
+  </article>
+  <article class="about-card">
+   <span class="about-icon">🏛️</span>
+   <h3>Litsey tarixi</h3>
+   <p>Tashkil topgan sana, muhim bosqichlar va rivojlanish tarixi haqidagi rasmiy ma’lumotlar shu bo‘limda beriladi.</p>
+  </article>
+  <article class="about-card">
+   <span class="about-icon">🎓</span>
+   <h3>Yutuqlar</h3>
+   <p>O‘quvchilar va litsey erishgan tanlov, olimpiada hamda boshqa yutuqlar haqidagi ma’lumotlar shu yerda ko‘rsatiladi.</p>
+  </article>
+  <article class="about-card">
+   <span class="about-icon">📍</span>
+   <h3>Manzil va aloqa</h3>
+   <p>Litsey manzili, rasmiy telefon raqami va murojaat uchun aloqa ma’lumotlari shu bo‘limga kiritiladi.</p>
+  </article>
+ </div>
+
+ <div class="about-note">Ushbu sahifadagi tarix, yo‘nalishlar, yutuqlar va aloqa ma’lumotlari litsey tomonidan tasdiqlangan aniq ma’lumotlar asosida to‘ldiriladi.</div>
+</section>
 
 <section id="courses" class="page">
  <button class="back" onclick="showPage('home')">← Bosh sahifa</button>
