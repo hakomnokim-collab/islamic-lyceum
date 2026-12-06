@@ -4,10 +4,11 @@ import hashlib
 import json
 import time
 from datetime import date
-from urllib.parse import parse_qsl
+from urllib.parse import parse_qsl, quote
+from urllib.request import urlopen
 
 import telebot
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, Response
 from flask_cors import CORS
 from sqlalchemy import create_engine, text
 
@@ -52,6 +53,7 @@ try:
     DIRECTOR_ID = int(os.getenv("DIRECTOR_ID", "0"))
 except ValueError as exc:
     raise RuntimeError("DIRECTOR_ID raqam bo‘lishi kerak") from exc
+NEWS_BOT_SECRET = os.getenv("NEWS_BOT_SECRET", "").strip()
 
 bot = telebot.TeleBot(TOKEN)
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)
@@ -79,6 +81,19 @@ with engine.begin() as conn:
             """
             CREATE INDEX IF NOT EXISTS idx_appointments_telegram_id
             ON appointments (telegram_id)
+            """
+        )
+    )
+    conn.execute(
+        text(
+            """
+            CREATE TABLE IF NOT EXISTS news_posts (
+                id BIGSERIAL PRIMARY KEY,
+                telegram_id BIGINT NOT NULL,
+                photo_file_id TEXT NOT NULL,
+                caption TEXT NOT NULL,
+                created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+            )
             """
         )
     )
@@ -351,6 +366,129 @@ def update_appointment_status():
     except Exception:
         app.logger.exception("Ariza holatini yangilashda xatolik")
         return jsonify({"error": "Server xatoligi"}), 500
+
+
+@app.route("/api/news", methods=["GET", "POST", "OPTIONS"])
+def news_api():
+    if request.method == "OPTIONS":
+        return "", 204
+
+    if request.method == "GET":
+        try:
+            with engine.connect() as conn:
+                rows = conn.execute(
+                    text(
+                        """
+                        SELECT id, caption, created_at
+                        FROM news_posts
+                        ORDER BY created_at DESC
+                        LIMIT 30
+                        """
+                    )
+                ).mappings().all()
+
+            items = [
+                {
+                    "id": row["id"],
+                    "caption": row["caption"],
+                    "created_at": row["created_at"].isoformat(),
+                    "photo_url": f"{request.host_url.rstrip('/')}/api/news/{row['id']}/photo",
+                }
+                for row in rows
+            ]
+            return jsonify({"success": True, "news": items})
+        except Exception:
+            app.logger.exception("Yangiliklarni olishda xatolik")
+            return jsonify({"error": "Yangiliklarni olishda xatolik"}), 500
+
+    if not NEWS_BOT_SECRET:
+        return jsonify({"error": "NEWS_BOT_SECRET serverda sozlanmagan"}), 503
+
+    supplied_secret = request.headers.get("X-News-Bot-Secret", "")
+    if not hmac.compare_digest(supplied_secret, NEWS_BOT_SECRET):
+        return jsonify({"error": "Ruxsat berilmagan"}), 403
+
+    data = request.get_json(silent=True) or {}
+    try:
+        telegram_id = int(data.get("telegram_id", 0))
+    except (ValueError, TypeError):
+        return jsonify({"error": "Telegram ID noto‘g‘ri"}), 400
+
+    if DIRECTOR_ID == 0 or telegram_id != DIRECTOR_ID:
+        return jsonify({"error": "Faqat direktor yangilik joylay oladi"}), 403
+
+    photo_file_id = str(data.get("photo_file_id", "")).strip()
+    caption = str(data.get("caption", "")).strip()
+    if not photo_file_id:
+        return jsonify({"error": "Rasm topilmadi"}), 400
+    if not caption:
+        return jsonify({"error": "Rasmga izoh yozing"}), 400
+    if len(caption) > 1024:
+        return jsonify({"error": "Izoh 1024 belgidan oshmasligi kerak"}), 400
+    if len(photo_file_id) > 1000:
+        return jsonify({"error": "Rasm identifikatori noto‘g‘ri"}), 400
+
+    try:
+        with engine.begin() as conn:
+            news_id = conn.execute(
+                text(
+                    """
+                    INSERT INTO news_posts (telegram_id, photo_file_id, caption)
+                    VALUES (:telegram_id, :photo_file_id, :caption)
+                    RETURNING id
+                    """
+                ),
+                {
+                    "telegram_id": telegram_id,
+                    "photo_file_id": photo_file_id,
+                    "caption": caption,
+                },
+            ).scalar_one()
+        return jsonify({"success": True, "id": news_id}), 201
+    except Exception:
+        app.logger.exception("Yangilikni saqlashda xatolik")
+        return jsonify({"error": "Yangilikni saqlashda xatolik"}), 500
+
+
+@app.route("/api/news/<int:news_id>/photo", methods=["GET"])
+def news_photo(news_id):
+    try:
+        with engine.connect() as conn:
+            photo_file_id = conn.execute(
+                text("SELECT photo_file_id FROM news_posts WHERE id = :id"),
+                {"id": news_id},
+            ).scalar_one_or_none()
+
+        if not photo_file_id:
+            return jsonify({"error": "Rasm topilmadi"}), 404
+
+        get_file_url = (
+            f"https://api.telegram.org/bot{TOKEN}/getFile?file_id={quote(photo_file_id, safe='')}"
+        )
+        with urlopen(get_file_url, timeout=20) as telegram_response:
+            telegram_result = json.loads(telegram_response.read().decode("utf-8"))
+
+        if not telegram_result.get("ok"):
+            app.logger.error("Telegram getFile so‘rovi muvaffaqiyatsiz")
+            return jsonify({"error": "Telegram rasmni bermadi"}), 502
+
+        file_path = telegram_result.get("result", {}).get("file_path")
+        if not file_path:
+            return jsonify({"error": "Telegram fayl manzilini qaytarmadi"}), 502
+
+        download_url = f"https://api.telegram.org/file/bot{TOKEN}/{file_path}"
+        with urlopen(download_url, timeout=30) as telegram_file:
+            image_bytes = telegram_file.read()
+            content_type = telegram_file.headers.get("Content-Type", "image/jpeg")
+
+        return Response(
+            image_bytes,
+            mimetype=content_type.split(";")[0],
+            headers={"Cache-Control": "public, max-age=300"},
+        )
+    except Exception:
+        app.logger.exception("Yangilik rasmini olishda xatolik")
+        return jsonify({"error": "Rasmni yuklab bo‘lmadi"}), 502
 
 
 if __name__ == "__main__":
