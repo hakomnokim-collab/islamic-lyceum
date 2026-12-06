@@ -115,7 +115,6 @@ def appointment():
         return "", 204
 
     data = request.get_json(silent=True) or {}
-
     user = check_telegram_data(data.get("initData", ""))
 
     if not user:
@@ -123,30 +122,65 @@ def appointment():
 
     name = str(data.get("name", "")).strip()
     course = str(data.get("course", "")).strip()
-    date = str(data.get("date", "")).strip()
+    appointment_date = str(data.get("date", "")).strip()
     reason = str(data.get("reason", "")).strip()
 
-    if not all([name, course, date, reason]):
+    if not all([name, course, appointment_date, reason]):
         return jsonify({"error": "Barcha maydonlarni to‘ldiring"}), 400
 
-    if any(len(x) > 1000 for x in [name, course, date, reason]):
+    if any(len(x) > 1000 for x in [name, course, appointment_date, reason]):
         return jsonify({"error": "Ma'lumot juda uzun"}), 400
+
+    try:
+        with engine.begin() as conn:
+            appointment_id = conn.execute(
+                text("""
+                    INSERT INTO appointments
+                    (telegram_id, student_name, course, appointment_date, reason)
+                    VALUES
+                    (:telegram_id, :name, :course,
+                     CAST(:appointment_date AS DATE), :reason)
+                    RETURNING id
+                """),
+                {
+                    "telegram_id": int(user["id"]),
+                    "name": name,
+                    "course": course,
+                    "appointment_date": appointment_date,
+                    "reason": reason
+                }
+            ).scalar_one()
+
+    except Exception:
+        app.logger.exception("Arizani bazaga saqlashda xatolik")
+        return jsonify({"error": "Arizani saqlashda xatolik"}), 500
 
     message = (
         "📩 YANGI DIREKTOR QABULI ARIZASI\n\n"
+        f"🆔 Ariza raqami: {appointment_id}\n"
         f"👤 Ism-familiya: {name}\n"
         f"🎓 Kurs/guruh: {course}\n"
-        f"📅 Sana: {date}\n"
+        f"📅 Sana: {appointment_date}\n"
         f"📝 Sabab: {reason}\n"
-        f"🆔 Telegram ID: {user['id']}"
+        f"🆔 Telegram ID: {user['id']}\n"
+        "⏳ Holati: Kutilmoqda"
     )
 
     try:
         bot.send_message(GROUP_ID, message)
-        return jsonify({"success": True, "message": "Ariza yuborildi!"})
-
     except Exception:
-        return jsonify({"error": "Arizani yuborishda xatolik"}), 500
+        app.logger.exception("Guruhga xabar yuborilmadi")
+        return jsonify({
+            "success": True,
+            "id": appointment_id,
+            "message": "Ariza saqlandi, lekin guruhga xabar yuborilmadi."
+        }), 201
+
+    return jsonify({
+        "success": True,
+        "id": appointment_id,
+        "message": "Arizangiz muvaffaqiyatli saqlandi!"
+    }), 201
 
 
 if __name__ == "__main__":
