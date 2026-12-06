@@ -40,6 +40,25 @@ engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True
 )
+# ARIZALAR JADVALINI YARATISH
+with engine.begin() as conn:
+    conn.execute(text("""
+        CREATE TABLE IF NOT EXISTS appointments (
+            id BIGSERIAL PRIMARY KEY,
+            telegram_id BIGINT NOT NULL,
+            student_name TEXT NOT NULL,
+            course TEXT NOT NULL,
+            appointment_date DATE NOT NULL,
+            reason TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'Kutilmoqda',
+            created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+        )
+    """))
+
+    conn.execute(text("""
+        CREATE INDEX IF NOT EXISTS idx_appointments_telegram_id
+        ON appointments (telegram_id)
+    """))
 
 TOKEN = os.getenv("BOT_TOKEN")
 GROUP_ID = -1006028431995
